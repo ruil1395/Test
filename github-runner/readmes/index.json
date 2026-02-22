@@ -1,0 +1,386 @@
+[
+  {
+    "id": "80c0f7ac-075e-4554-bed5-d8aa8e265733",
+    "name": "Sherlock - Поиск пользователей",
+    "repo": "sherlock-project/sherlock",
+    "category": "osint"
+  },
+  {
+    "id": "133a8edb-d1d3-46ae-bb5c-04dd8333902e",
+    "name": "Aleph - Расследования",
+    "repo": "alephdata/aleph",
+    "category": "osint"
+  },
+  {
+    "id": "f3f62fed-9dae-4e5a-be63-f06b841d3f80",
+    "name": "OSINT Framework",
+    "repo": "ProjectBlackPearl/OSINT-Framework",
+    "category": "osint"
+  },
+  {
+    "id": "a3bede01-81b4-4fa3-a103-2f9fb97ef0db",
+    "name": "OWASP ZAP - Сканер уязвимостей",
+    "repo": "zaproxy/zaproxy",
+    "category": "security"
+  },
+  {
+    "id": "53d78146-6b26-4144-8078-249db3778904",
+    "name": "DefectDojo - Управление уязвимостями",
+    "repo": "defectdojo/DefectDojo",
+    "category": "security"
+  },
+  {
+    "id": "24607afc-fd6b-475d-bae5-7e4a3ac67202",
+    "name": "Wazuh - SIEM/XDR",
+    "repo": "wazuh/wazuh",
+    "category": "security"
+  },
+  {
+    "id": "dadb6878-54ae-452a-b1a6-a228e771b990",
+    "name": "Nmap - Сканер сети",
+    "repo": "nmap/nmap",
+    "category": "network"
+  },
+  {
+    "id": "a43e6207-2fb7-4956-9a29-5985a6f25cdd",
+    "name": "Wireshark - Анализ трафика",
+    "repo": "wireshark/wireshark",
+    "category": "network"
+  },
+  {
+    "id": "fed95e4b-0136-480a-a5cc-5232b59bba86",
+    "name": "Netdata - Мониторинг сети",
+    "repo": "netdata/netdata",
+    "category": "network"
+  },
+  {
+    "id": "f7181c2c-7283-428d-a55f-178b4e45a0c1",
+    "name": "jq - JSON процессор",
+    "repo": "jqlang/jq",
+    "category": "utils"
+  },
+  {
+    "id": "f2790b54-913c-419f-a903-cd78750db99a",
+    "name": "bat - улучшенный cat",
+    "repo": "sharkdp/bat",
+    "category": "utils"
+  },
+  {
+    "id": "6fe112fa-2426-4d8c-aaeb-e82fa9f6a1e4",
+    "name": "fzf - Поиск файлов",
+    "repo": "junegunn/fzf",
+    "category": "utils"
+  },
+  {
+    "id": "817b023e-8fb4-45e8-9e42-6ebf94a42749",
+    "name": "VS Code - Редактор кода",
+    "repo": "microsoft/vscode",
+    "category": "dev"
+  },
+  {
+    "id": "6d162bb7-7073-43b2-abf1-a796089c5e9c",
+    "name": "Git - Контроль версий",
+    "repo": "git/git-scm.com",
+    "category": "dev"
+  },
+  {
+    "id": "d013cb76-7cf1-41e8-b2dc-8777c7fe963f",
+    "name": "Docker Compose",
+    "repo": "docker/compose",
+    "category": "dev"
+  },
+  {
+    "id": "bff5dd99-1908-4477-a59c-d1c798e8f3df",
+    "name": "sherlock",
+    "repo": "sherlock-project/sherlock",
+    "category": "osint"
+  },
+  {
+    "id": "4df128dd-04e1-4547-b479-227dda7b1b4a",
+    "name": "nmap",
+    "repo": "nmap/nmap",
+    "category": "network"
+  },
+  {
+    "id": "3968ec26-36c8-4d1e-ba94-65645ab48f4f",
+    "name": "jq",
+    "repo": "jqlang/jq",
+    "category": "utils"
+  },
+  {
+    "id": "c28f462a-6978-4538-af4f-80e6f78e8174",
+    "name": "Photon",
+    "repo": "s0md3v/Photon",
+    "category": "osint"
+  },
+  {
+    "id": "01ce0b11-cb4a-4d52-8d49-761628a9a4e5",
+    "name": "theHarvester",
+    "repo": "laramies/theHarvester",
+    "category": "osint"
+  },
+  {
+    "id": "32421693-e370-48b7-9bda-517869965caa",
+    "name": "Responder",
+    "repo": "SpiderLabs/Responder",
+    "category": "osint"
+  },
+  {
+    "id": "7c4c49be-2b30-4a47-a8d0-96f94eb924d2",
+    "name": "Sublist3r",
+    "repo": "aboul3la/Sublist3r",
+    "category": "osint"
+  },
+  {
+    "id": "56e7fc3c-94d5-4716-85ce-5b316c080d6d",
+    "name": "osmedeus",
+    "repo": "j3ssie/osmedeus",
+    "category": "osint"
+  },
+  {
+    "id": "d8ca9df0-b471-4178-9ab2-8829c9d7704a",
+    "name": "Metasploit Framework",
+    "repo": "rapid7/metasploit-framework",
+    "category": "security"
+  },
+  {
+    "id": "fbae4ec3-a666-4159-822b-90ceaf715254",
+    "name": "ctf-katana",
+    "repo": "JohnHammond/ctf-katana",
+    "category": "security"
+  },
+  {
+    "id": "19ad6035-99a9-45a9-91cc-7983dfde6ec5",
+    "name": "sqlmap",
+    "repo": "sqlmapproject/sqlmap",
+    "category": "security"
+  },
+  {
+    "id": "a3bcd898-d063-4dde-bbfd-8f0353c7eafb",
+    "name": "wifiphisher",
+    "repo": "wifiphisher/wifiphisher",
+    "category": "security"
+  },
+  {
+    "id": "5b05ab19-1a3b-42ca-9a14-07251ba9d6be",
+    "name": "LaZagne",
+    "repo": "AlessandroZ/LaZagne",
+    "category": "security"
+  },
+  {
+    "id": "a44904aa-eaa4-47b0-b77a-14dc1eaeb80f",
+    "name": "masscan",
+    "repo": "blechschmidt/masscan",
+    "category": "security"
+  },
+  {
+    "id": "c074ff70-35f0-428f-a937-ed870a55ec64",
+    "name": "aircrack-ng",
+    "repo": "aircrack-ng/aircrack-ng",
+    "category": "network"
+  },
+  {
+    "id": "74032502-faa8-4006-ae19-194336a831d4",
+    "name": "hashcat",
+    "repo": "hashcat/hashcat",
+    "category": "network"
+  },
+  {
+    "id": "e29d9d63-653c-4f57-a474-c013a0c17e79",
+    "name": "rspamd",
+    "repo": "rspamd/rspamd",
+    "category": "network"
+  },
+  {
+    "id": "f554644d-0671-40b9-8933-22f9a1263bb5",
+    "name": "nDPI",
+    "repo": "ntop/nDPI",
+    "category": "network"
+  },
+  {
+    "id": "c06c1263-065c-4e32-a929-5878d3af6ce7",
+    "name": "cli",
+    "repo": "httpie/httpie",
+    "category": "utils"
+  },
+  {
+    "id": "8eebc6f4-e398-43d0-8fcb-686b3dfb25cc",
+    "name": "fd",
+    "repo": "sharkdp/fd",
+    "category": "utils"
+  },
+  {
+    "id": "3ae95d6c-324f-4617-8661-93ff325072ad",
+    "name": "ripgrep",
+    "repo": "BurntSushi/ripgrep",
+    "category": "utils"
+  },
+  {
+    "id": "52c7fb58-c394-4d2f-b7b2-ea9b294cc614",
+    "name": "fzf",
+    "repo": "junegunn/fzf",
+    "category": "utils"
+  },
+  {
+    "id": "f8ff07cf-6901-4cce-8d9a-d81f4c57ff0f",
+    "name": "lsd",
+    "repo": "Peltoche/lsd",
+    "category": "utils"
+  },
+  {
+    "id": "97ec9c8c-d10b-4140-8e2e-e65c3c34d4e6",
+    "name": "neovim",
+    "repo": "neovim/neovim",
+    "category": "dev"
+  },
+  {
+    "id": "c089a947-1c75-41c4-ab16-a4b70404aaf4",
+    "name": "tmux",
+    "repo": "tmux/tmux",
+    "category": "dev"
+  },
+  {
+    "id": "82defd2b-401f-453d-bd24-87ec27a44ea9",
+    "name": "ohmyzsh",
+    "repo": "ohmyzsh/ohmyzsh",
+    "category": "dev"
+  },
+  {
+    "id": "21f92682-f858-488b-9032-e0163c6e11e3",
+    "name": "starship",
+    "repo": "starship/starship",
+    "category": "dev"
+  },
+  {
+    "id": "f052b46a-6c4f-48dd-9f2a-3e940cc77088",
+    "name": "CodeQL",
+    "repo": "github/codeql",
+    "category": "security"
+  },
+  {
+    "id": "282bc38f-3a76-4c3a-b271-b87f76da4678",
+    "name": "OpenSSF Scorecards",
+    "repo": "ossf/scorecard",
+    "category": "security"
+  },
+  {
+    "id": "2268db3b-5463-43a0-9e2a-0e6100f25c67",
+    "name": "Keycloak",
+    "repo": "keycloak/keycloak",
+    "category": "security"
+  },
+  {
+    "id": "c5ce73b1-7489-4c8a-85af-4b63f7d622ba",
+    "name": "Telethon",
+    "repo": "telethon/telethon",
+    "category": "osint"
+  },
+  {
+    "id": "8e42d7dc-a322-4843-a676-56182a65c56e",
+    "name": "PVS-Studio",
+    "repo": "PVS-Studio/PVS-Studio",
+    "category": "security"
+  },
+  {
+    "id": "c22f8569-b7f1-4307-bc10-5e457b6789d4",
+    "name": "PayloadsAllTheThings",
+    "repo": "swisskyrepo/PayloadsAllTheThings",
+    "category": "security"
+  },
+  {
+    "id": "27cf6c77-011d-4305-91a8-b08998d3012f",
+    "name": "h4cker",
+    "repo": "the-art-of-hacking/h4cker",
+    "category": "security"
+  },
+  {
+    "id": "3acffb22-5261-4faa-b6e4-631a55fe087b",
+    "name": "dirsearch",
+    "repo": "maurosoria/dirsearch",
+    "category": "security"
+  },
+  {
+    "id": "0a7bb546-b878-4333-b4ab-6de1cb563e59",
+    "name": "THC-Hydra",
+    "repo": "vanhauser-thc/thc-hydra",
+    "category": "security"
+  },
+  {
+    "id": "d0e6e3ba-53c2-4649-a663-1ed400d47ccf",
+    "name": "Sn1per",
+    "repo": "1N3/Sn1per",
+    "category": "security"
+  },
+  {
+    "id": "ff897488-29af-4895-bd3c-4fd774afb4be",
+    "name": "Commando VM",
+    "repo": "mandiant/commando-vm",
+    "category": "security"
+  },
+  {
+    "id": "7d5fefd3-bcb7-45e2-ae95-e597094d8dd3",
+    "name": "OWASP WSTG",
+    "repo": "OWASP/wstg",
+    "category": "security"
+  },
+  {
+    "id": "41483cd3-a19d-43e5-bddd-3fd4cbde7f49",
+    "name": "Web-Check",
+    "repo": "lissy93/web-check",
+    "category": "osint"
+  },
+  {
+    "id": "10d46cfa-855c-42a9-ba42-84406848f03d",
+    "name": "Awesome-OSINT",
+    "repo": "jivoi/awesome-osint",
+    "category": "osint"
+  },
+  {
+    "id": "3195429e-236b-4d7b-bb01-72aabcccfb07",
+    "name": "Social-Analyzer",
+    "repo": "qeeqbox/social-analyzer",
+    "category": "osint"
+  },
+  {
+    "id": "3a4ee7f1-3d11-4d20-80a6-09c0969f7a12",
+    "name": "Maigret",
+    "repo": "soxoj/maigret",
+    "category": "osint"
+  },
+  {
+    "id": "027276c7-f1e7-4cf5-a783-aa3dbf887e48",
+    "name": "GHunt",
+    "repo": "mxrch/ghunt",
+    "category": "osint"
+  },
+  {
+    "id": "5b344f81-a8f9-4f44-aa35-c8bfbb065062",
+    "name": "SpiderFoot",
+    "repo": "smicallef/spiderfoot",
+    "category": "osint"
+  },
+  {
+    "id": "563263c4-b12b-42a2-871a-e5c358d895db",
+    "name": "PhoneInfoga",
+    "repo": "sundowndev/phoneinfoga",
+    "category": "osint"
+  },
+  {
+    "id": "6215bcda-9535-4993-9a79-72e25896b033",
+    "name": "Amass",
+    "repo": "owasp-amass/amass",
+    "category": "osint"
+  },
+  {
+    "id": "ce2ef05e-f2c3-4878-8bae-9f83d561bdf1",
+    "name": "Subfinder",
+    "repo": "projectdiscovery/subfinder",
+    "category": "osint"
+  },
+  {
+    "id": "bed82634-07b8-4e52-a74d-badaf46b4485",
+    "name": "holehe",
+    "repo": "megadose/holehe",
+    "category": "osint"
+  }
+]

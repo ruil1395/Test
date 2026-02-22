@@ -1,0 +1,127 @@
+[
+  {
+    "project_name": "OSINT Framework",
+    "success": true,
+    "file": "/workspaces/Test/github-runner/generated_readmes/fallback_readmes/OSINT Framework.md",
+    "github_info": {
+      "full_name": "lockfale/OSINT-Framework",
+      "name": "OSINT-Framework",
+      "description": "OSINT Framework",
+      "html_url": "https://github.com/lockfale/OSINT-Framework",
+      "language": "JavaScript",
+      "topics": [
+        "footprinting",
+        "intelligence-gathering",
+        "osint",
+        "osint-framework",
+        "osint-resources",
+        "reconnaissance"
+      ],
+      "stargazers_count": 10804,
+      "forks_count": 1761,
+      "subscribers_count": 559,
+      "homepage": "",
+      "license": "MIT License",
+      "created_at": "2015-12-19T03:17:20Z",
+      "updated_at": "2026-02-21T20:52:06Z",
+      "open_issues": 112,
+      "default_branch": "master"
+    }
+  },
+  {
+    "project_name": "DefectDojo - Управление уязвимостями",
+    "success": true,
+    "file": "/workspaces/Test/github-runner/generated_readmes/fallback_readmes/DefectDojo - Управление уязвимостями.md",
+    "github_info": {
+      "full_name": "DefectDojo/django-DefectDojo",
+      "name": "django-DefectDojo",
+      "description": "Open-Source Unified Vulnerability Management, DevSecOps & ASPM",
+      "html_url": "https://github.com/DefectDojo/django-DefectDojo",
+      "language": "HTML",
+      "topics": [
+        "analytics",
+        "appsec",
+        "automation",
+        "devsecops",
+        "django",
+        "hacktoberfest",
+        "kubernetes",
+        "owasp",
+        "python",
+        "security",
+        "security-automation",
+        "security-orchestration",
+        "vulnerability-correlation",
+        "vulnerability-databases",
+        "vulnerability-management"
+      ],
+      "stargazers_count": 4531,
+      "forks_count": 1824,
+      "subscribers_count": 201,
+      "homepage": "https://defectdojo.com",
+      "license": "BSD 3-Clause \"New\" or \"Revised\" License",
+      "created_at": "2015-02-19T17:53:47Z",
+      "updated_at": "2026-02-20T16:36:40Z",
+      "open_issues": 241,
+      "default_branch": "master"
+    }
+  },
+  {
+    "project_name": "masscan",
+    "success": true,
+    "file": "/workspaces/Test/github-runner/generated_readmes/fallback_readmes/masscan.md",
+    "github_info": {
+      "full_name": "robertdavidgraham/masscan",
+      "name": "masscan",
+      "description": "TCP port scanner, spews SYN packets asynchronously, scanning entire Internet in under 5 minutes.",
+      "html_url": "https://github.com/robertdavidgraham/masscan",
+      "language": "C",
+      "topics": [],
+      "stargazers_count": 25356,
+      "forks_count": 3199,
+      "subscribers_count": 642,
+      "homepage": "",
+      "license": "GNU Affero General Public License v3.0",
+      "created_at": "2013-07-28T05:35:33Z",
+      "updated_at": "2026-02-21T20:23:59Z",
+      "open_issues": 429,
+      "default_branch": "master"
+    }
+  },
+  {
+    "project_name": "Telethon",
+    "success": true,
+    "file": "/workspaces/Test/github-runner/generated_readmes/fallback_readmes/Telethon.md",
+    "github_info": {
+      "full_name": "LonamiWebs/Telethon",
+      "name": "Telethon",
+      "description": "Pure Python 3 MTProto API Telegram client library, for bots too!",
+      "html_url": "https://github.com/LonamiWebs/Telethon",
+      "language": "Python",
+      "topics": [
+        "hacktoberfest",
+        "library",
+        "mtproto",
+        "python-library",
+        "telegram",
+        "telegram-api",
+        "telethon"
+      ],
+      "stargazers_count": 11837,
+      "forks_count": 1612,
+      "subscribers_count": 160,
+      "homepage": "https://docs.telethon.dev",
+      "license": "MIT License",
+      "created_at": "2016-08-26T10:59:24Z",
+      "updated_at": "2026-02-21T21:12:03Z",
+      "open_issues": 20,
+      "default_branch": "v1"
+    }
+  },
+  {
+    "project_name": "PVS-Studio",
+    "success": true,
+    "file": "/workspaces/Test/github-runner/generated_readmes/fallback_readmes/PVS-Studio.md",
+    "reason": "Создано вручную (проприетарный инструмент)"
+  }
+]

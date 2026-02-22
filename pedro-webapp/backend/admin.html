@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PEDRO Admin Panel</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #4CAF50;
+            --danger: #f44336;
+            --warning: #FFC107;
+            --bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --text-secondary: #718096;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 32px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .login-card h1 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 28px;
+        }
+
+        .login-card p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .pin-input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 24px;
+            text-align: center;
+            letter-spacing: 8px;
+            margin-bottom: 16px;
+            transition: all 0.3s;
+        }
+
+        .pin-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-warning { background: var(--warning); color: #000; }
+        .btn-small { padding: 8px 16px; font-size: 13px; width: auto; }
+
+        .admin-content { display: none; }
+        .admin-content.active { display: block; }
+
+        /* Header */
+        .header {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 12px;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Section */
+        .section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: var(--text);
+            margin-bottom: 16px;
+            font-size: 20px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            padding: 10px 16px;
+            border: none;
+            background: var(--bg);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Table */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: var(--bg);
+            font-weight: 600;
+            color: var(--text);
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td { font-size: 14px; }
+        tr:last-child td { border-bottom: none; }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success { background: var(--success); color: white; }
+        .badge-warning { background: var(--warning); color: #000; }
+        .badge-danger { background: var(--danger); color: white; }
+        .badge-info { background: #2196F3; color: white; }
+        .badge-blocked { background: #9C27B0; color: white; }
+
+        /* Form */
+        .form-group { margin-bottom: 16px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 450px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 { color: var(--text); font-size: 20px; }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            max-width: 300px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Action buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Quick actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .quick-action-btn {
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: var(--bg);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quick-action-btn:active { transform: scale(0.98); }
+        .quick-action-btn.danger { background: #ffebee; color: var(--danger); }
+        .quick-action-btn.success { background: #e8f5e9; color: var(--success); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 20px; }
+            .stat-value { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-card">
+            <h1>🔧 PEDRO Admin</h1>
+            <p>Введите PIN-код для доступа</p>
+            <input type="password" id="admin-pin" class="pin-input" maxlength="4" placeholder="••••" inputmode="numeric">
+            <button class="btn btn-primary" onclick="login()">🔓 Войти</button>
+            <p id="login-error" style="color: var(--danger); margin-top: 12px; display: none;">Неверный PIN-код!</p>
+        </div>
+    </div>
+
+    <!-- Admin Content -->
+    <div id="admin-content" class="admin-content">
+        <div class="container">
+            <div class="header">
+                <div class="header-top">
+                    <h1>🔧 PEDRO Admin</h1>
+                    <button class="logout-btn" onclick="logout()">🚪 Выйти</button>
+                </div>
+                <div class="admin-info">
+                    <div class="admin-avatar" id="admin-avatar">A</div>
+                    <div>
+                        <div style="font-weight: 600;" id="admin-username">Admin</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">ID: <span id="admin-telegram-id">-</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Статистика -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-users">0</div>
+                    <div class="stat-label">👥 Пользователей</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-tasks">0</div>
+                    <div class="stat-label">📋 Заданий</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-pending">0</div>
+                    <div class="stat-label">⏳ Заявок</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-paid">0</div>
+                    <div class="stat-label">💰 Выплачено</div>
+                </div>
+            </div>
+
+            <!-- Быстрые действия -->
+            <div class="section">
+                <h2>⚡ Быстрые действия</h2>
+                <div class="quick-actions">
+                    <button class="quick-action-btn success" onclick="showTab('create-task')">
+                        <span>➕</span>
+                        <span>Создать задание</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="showTab('withdrawals')">
+                        <span>💸</span>
+                        <span>Проверить выводы</span>
+                    </button>
+                    <button class="quick-action-btn danger" onclick="showBlockedUsers()">
+                        <span>🚫</span>
+                        <span>Заблокированные</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="showTab('transactions')">
+                        <span>📊</span>
+                        <span>Транзакции</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Вкладки -->
+            <div class="section">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('tasks')">📋 Задания</button>
+                    <button class="tab" onclick="showTab('users')">👥 Пользователи</button>
+                    <button class="tab" onclick="showTab('withdrawals')">💸 Выводы</button>
+                    <button class="tab" onclick="showTab('transactions')">📊 Транзакции</button>
+                    <button class="tab" onclick="showTab('create-task')">➕ Создать</button>
+                </div>
+
+                <!-- Задания -->
+                <div id="tasks" class="tab-content active">
+                    <h2>Управление заданиями</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Название</th>
+                                    <th>Тип</th>
+                                    <th>Награда</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tasks-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Пользователи -->
+                <div id="users" class="tab-content">
+                    <h2>Пользователи</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Username</th>
+                                    <th>Telegram ID</th>
+                                    <th>Баланс</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Выводы -->
+                <div id="withdrawals" class="tab-content">
+                    <h2>Заявки на вывод</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Пользователь</th>
+                                    <th>Сумма</th>
+                                    <th>Кошелек</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="withdrawals-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Транзакции -->
+                <div id="transactions" class="tab-content">
+                    <h2>Все транзакции</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Пользователь</th>
+                                    <th>Сумма</th>
+                                    <th>Тип</th>
+                                    <th>Статус</th>
+                                    <th>Дата</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Создать задание -->
+                <div id="create-task" class="tab-content">
+                    <h2>Создать новое задание</h2>
+                    <form onsubmit="createTask(event)">
+                        <div class="form-group">
+                            <label>Название задания *</label>
+                            <input type="text" id="task-title" required placeholder="Например: Подпишись на наш канал">
+                        </div>
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea id="task-description" rows="3" placeholder="Описание задания..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Награда (PEDRO) *</label>
+                            <input type="number" id="task-reward" required min="1" placeholder="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Тип задания *</label>
+                            <select id="task-type" required>
+                                <option value="subscribe">Подписка</option>
+                                <option value="join">Вступить в чат</option>
+                                <option value="view">Просмотр</option>
+                                <option value="share">Репост</option>
+                                <option value="invite">Приглашение</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Дополнительные данные (JSON)</label>
+                            <textarea id="task-required-data" rows="3" placeholder='{"channel": "@your_channel"}'></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">➕ Создать задание</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно вывода -->
+    <div id="withdrawal-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Заявка на вывод</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="withdrawal-info"></div>
+            <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <button class="btn btn-success" onclick="approveWithdrawal()">✅ Одобрить</button>
+                <button class="btn btn-danger" onclick="rejectWithdrawal()">❌ Отклонить</button>
+                <button class="btn btn-warning" onclick="cancelWithdrawal()">⏸️ Отменить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно блокировки -->
+    <div id="block-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Блокировка пользователя</h3>
+                <button class="modal-close" onclick="closeBlockModal()">&times;</button>
+            </div>
+            <div id="block-info"></div>
+            <div style="margin-top: 20px;">
+                <div class="form-group">
+                    <label>Причина блокировки</label>
+                    <textarea id="block-reason" rows="3" placeholder="Укажите причину блокировки..."></textarea>
+                </div>
+                <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+                    <button class="btn btn-danger" onclick="confirmBlock()">🚫 Заблокировать</button>
+                    <button class="btn btn-success" onclick="confirmUnblock()">✅ Разблокировать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '/api';
+        const ADMIN_PIN = '1234';
+        const ADMIN_2FA_CODE = '7777';
+        const ALLOWED_TELEGRAM_ID = 441292958;
+        
+        let currentWithdrawal = null;
+        let currentBlockUser = null;
+        let isAdminLoggedIn = false;
+        let authStep = 1;
+
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        window.onload = function() {
+            if (!tg.initDataUnsafe) {
+                showError('⚠️ Откройте через Telegram');
+                return;
+            }
+            
+            const userId = tg.initDataUnsafe.user?.id;
+            if (userId && userId !== ALLOWED_TELEGRAM_ID) {
+                showError('⛔ Доступ запрещён!');
+                return;
+            }
+            
+            if (localStorage.getItem('admin_authenticated') === 'true') {
+                showAdminPanel();
+                init();
+            }
+            
+            document.getElementById('admin-pin').focus();
+        };
+
+        function showError(message) {
+            document.getElementById('login-error').textContent = message;
+            document.getElementById('login-error').style.display = 'block';
+        }
+
+        function login() {
+            const code = document.getElementById('admin-pin').value;
+            
+            if (authStep === 1) {
+                if (code === ADMIN_PIN) {
+                    authStep = 2;
+                    document.getElementById('admin-pin').value = '';
+                    document.getElementById('login-error').style.display = 'none';
+                    document.querySelector('.login-card h1').textContent = '🔐 2FA';
+                    document.querySelector('.login-card p').textContent = 'Код подтверждения';
+                    haptic('success');
+                } else {
+                    showLoginError();
+                }
+            } else if (authStep === 2) {
+                if (code === ADMIN_2FA_CODE) {
+                    localStorage.setItem('admin_authenticated', 'true');
+                    showAdminPanel();
+                    init();
+                    haptic('success');
+                } else {
+                    showLoginError();
+                }
+            }
+        }
+
+        function showLoginError() {
+            document.getElementById('login-error').style.display = 'block';
+            document.getElementById('admin-pin').value = '';
+            haptic('error');
+        }
+
+        function logout() {
+            localStorage.removeItem('admin_authenticated');
+            authStep = 1;
+            location.reload();
+        }
+
+        function showAdminPanel() {
+            isAdminLoggedIn = true;
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('admin-content').classList.add('active');
+            
+            if (tg.initDataUnsafe?.user) {
+                const user = tg.initDataUnsafe.user;
+                document.getElementById('admin-username').textContent = user.first_name;
+                document.getElementById('admin-telegram-id').textContent = user.id;
+                document.getElementById('admin-avatar').textContent = user.first_name[0];
+            }
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            event.target.closest('.tab')?.classList.add('active');
+            event.target.closest('.quick-action-btn')?.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        async function init() {
+            if (!isAdminLoggedIn) return;
+            await loadStats();
+            await loadTasks();
+            await loadUsers();
+            await loadWithdrawals();
+            await loadTransactions();
+        }
+
+        async function loadStats() {
+            try {
+                const [users, tasks, withdrawals] = await Promise.all([
+                    fetch(`${API_URL}/admin/users`).then(r => r.json()),
+                    fetch(`${API_URL}/tasks`).then(r => r.json()),
+                    fetch(`${API_URL}/admin/withdrawals`).then(r => r.json())
+                ]);
+
+                document.getElementById('stat-users').textContent = users.length;
+                document.getElementById('stat-tasks').textContent = tasks.length;
+                document.getElementById('stat-pending').textContent = withdrawals.filter(w => w.status === 'pending').length;
+                
+                const totalPaid = withdrawals.filter(w => w.status === 'completed').reduce((sum, w) => sum + w.amount, 0);
+                document.getElementById('stat-paid').textContent = totalPaid.toFixed(0);
+            } catch (e) { console.error(e); }
+        }
+
+        async function loadTasks() {
+            const tasks = await fetch(`${API_URL}/tasks`).then(r => r.json());
+            const tbody = document.getElementById('tasks-table');
+            
+            if (tasks.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Заданий нет</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = tasks.map(task => `
+                <tr>
+                    <td>${task.id}</td>
+                    <td>${task.title}</td>
+                    <td>${getTaskTypeLabel(task.task_type)}</td>
+                    <td>${task.reward} PEDRO</td>
+                    <td><span class="badge badge-success">✓</span></td>
+                    <td><button class="btn btn-danger btn-small" onclick="deleteTask(${task.id})">Удалить</button></td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadUsers() {
+            const users = await fetch(`${API_URL}/admin/users`).then(r => r.json());
+            const tbody = document.getElementById('users-table');
+            
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Пользователей нет</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = users.map(user => {
+                const isBlocked = user.is_blocked || false;
+                return `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>@${user.username || 'N/A'}</td>
+                    <td>${user.telegram_id}</td>
+                    <td>${user.balance} PEDRO</td>
+                    <td><span class="badge ${isBlocked ? 'badge-blocked' : 'badge-success'}">${isBlocked ? '🚫 Заблок.' : '✓ Активен'}</span></td>
+                    <td>
+                        <button class="btn ${isBlocked ? 'btn-success' : 'btn-danger'} btn-small" onclick="openBlockModal(${user.id}, '${user.username || 'N/A'}', ${isBlocked})">
+                            ${isBlocked ? '✅ Разблок.' : '🚫 Блок.'}
+                        </button>
+                    </td>
+                </tr>
+            `}).join('');
+        }
+
+        async function loadWithdrawals() {
+            const withdrawals = await fetch(`${API_URL}/admin/withdrawals`).then(r => r.json());
+            const tbody = document.getElementById('withdrawals-table');
+            
+            if (withdrawals.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Заявок нет</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = withdrawals.map(w => `
+                <tr>
+                    <td>${w.id}</td>
+                    <td>User #${w.user_id}</td>
+                    <td>${w.amount} PEDRO</td>
+                    <td>${w.wallet_address ? w.wallet_address.substring(0, 15) + '...' : 'N/A'}</td>
+                    <td><span class="badge badge-${getStatusColor(w.status)}">${getStatusText(w.status)}</span></td>
+                    <td>
+                        ${w.status === 'pending' ? `
+                            <button class="btn btn-success btn-small" onclick="openWithdrawalModal(${w.id}, ${w.user_id}, ${w.amount}, '${w.wallet_address}')">✓</button>
+                            <button class="btn btn-danger btn-small" onclick="rejectWithdrawalDirect(${w.id})">✗</button>
+                            <button class="btn btn-warning btn-small" onclick="cancelWithdrawalDirect(${w.id})">⏸</button>
+                        ` : '-'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadTransactions() {
+            const transactions = await fetch(`${API_URL}/admin/transactions`).then(r => r.json());
+            const tbody = document.getElementById('transactions-table');
+            
+            if (transactions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Транзакций нет</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = transactions.map(tx => `
+                <tr>
+                    <td>${tx.id}</td>
+                    <td>User #${tx.user_id}</td>
+                    <td>${tx.amount} PEDRO</td>
+                    <td>${getTxTypeLabel(tx.status)}</td>
+                    <td><span class="badge badge-${getStatusColor(tx.status)}">${getStatusText(tx.status)}</span></td>
+                    <td>${new Date(tx.created_at).toLocaleDateString()}</td>
+                    <td>
+                        ${tx.status === 'pending' ? `<button class="btn btn-danger btn-small" onclick="cancelTransaction(${tx.id})">⏸ Отменить</button>` : '-'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function createTask(event) {
+            event.preventDefault();
+            const taskData = {
+                title: document.getElementById('task-title').value,
+                description: document.getElementById('task-description').value,
+                reward: parseFloat(document.getElementById('task-reward').value),
+                task_type: document.getElementById('task-type').value,
+                required_data: document.getElementById('task-required-data').value || null
+            };
+
+            const response = await fetch(`${API_URL}/admin/task`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(taskData)
+            });
+
+            if (response.ok) {
+                showNotification('Задание создано!', 'success');
+                event.target.reset();
+                loadTasks();
+                loadStats();
+            }
+        }
+
+        async function deleteTask(taskId) {
+            if (!confirm('Удалить задание?')) return;
+            await fetch(`${API_URL}/admin/task/${taskId}`, { method: 'DELETE' });
+            showNotification('Задание удалено', 'success');
+            loadTasks();
+            loadStats();
+        }
+
+        function openWithdrawalModal(id, userId, amount, wallet) {
+            currentWithdrawal = { id, userId, amount, wallet };
+            document.getElementById('withdrawal-info').innerHTML = `
+                <p><strong>ID:</strong> ${id}</p>
+                <p><strong>User:</strong> #${userId}</p>
+                <p><strong>Сумма:</strong> ${amount} PEDRO</p>
+                <p><strong>Кошелек:</strong> ${wallet}</p>
+            `;
+            document.getElementById('withdrawal-modal').classList.add('active');
+            haptic('light');
+        }
+
+        function closeModal() {
+            document.getElementById('withdrawal-modal').classList.remove('active');
+            currentWithdrawal = null;
+        }
+
+        async function approveWithdrawal() {
+            if (!currentWithdrawal) return;
+            await fetch(`${API_URL}/admin/withdrawal/${currentWithdrawal.id}/approve`, { method: 'POST' });
+            showNotification('Вывод одобрен!', 'success');
+            closeModal();
+            loadWithdrawals();
+            loadStats();
+        }
+
+        async function rejectWithdrawalDirect(id) {
+            if (!confirm('Отклонить заявку?')) return;
+            await fetch(`${API_URL}/admin/withdrawal/${id}/reject`, { method: 'POST' });
+            showNotification('Заявка отклонена', 'success');
+            loadWithdrawals();
+            loadStats();
+        }
+
+        async function cancelWithdrawalDirect(id) {
+            if (!confirm('Отменить транзакцию?')) return;
+            await fetch(`${API_URL}/admin/withdrawal/${id}/cancel`, { method: 'POST' });
+            showNotification('Транзакция отменена', 'success');
+            loadWithdrawals();
+            loadStats();
+        }
+
+        function cancelWithdrawal() {
+            if (currentWithdrawal) cancelWithdrawalDirect(currentWithdrawal.id);
+            closeModal();
+        }
+
+        function rejectWithdrawal() {
+            if (currentWithdrawal) rejectWithdrawalDirect(currentWithdrawal.id);
+            closeModal();
+        }
+
+        // Блокировка пользователей
+        function openBlockModal(userId, username, isBlocked) {
+            currentBlockUser = { id: userId, username, isBlocked };
+            document.getElementById('block-info').innerHTML = `
+                <p><strong>User:</strong> @${username}</p>
+                <p><strong>ID:</strong> ${userId}</p>
+                <p><strong>Статус:</strong> ${isBlocked ? '🚫 Заблокирован' : '✓ Активен'}</p>
+            `;
+            document.getElementById('block-reason').value = '';
+            document.getElementById('block-modal').classList.add('active');
+        }
+
+        function closeBlockModal() {
+            document.getElementById('block-modal').classList.remove('active');
+            currentBlockUser = null;
+        }
+
+        async function confirmBlock() {
+            if (!currentBlockUser) return;
+            const reason = document.getElementById('block-reason').value;
+            await fetch(`${API_URL}/admin/user/${currentBlockUser.id}/block`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ reason })
+            });
+            showNotification('Пользователь заблокирован', 'success');
+            closeBlockModal();
+            loadUsers();
+        }
+
+        async function confirmUnblock() {
+            if (!currentBlockUser) return;
+            await fetch(`${API_URL}/admin/user/${currentBlockUser.id}/unblock`, { method: 'POST' });
+            showNotification('Пользователь разблокирован', 'success');
+            closeBlockModal();
+            loadUsers();
+        }
+
+        function showBlockedUsers() {
+            showTab('users');
+            // Фильтр можно добавить позже
+        }
+
+        async function cancelTransaction(id) {
+            if (!confirm('Отменить транзакцию?')) return;
+            await fetch(`${API_URL}/admin/transaction/${id}/cancel`, { method: 'POST' });
+            showNotification('Транзакция отменена', 'success');
+            loadTransactions();
+            loadStats();
+        }
+
+        // Utilities
+        function getTaskTypeLabel(type) {
+            const labels = { 'subscribe': '📢', 'join': '💬', 'view': '👁️', 'share': '🔄', 'invite': '👥' };
+            return labels[type] || type;
+        }
+
+        function getStatusColor(status) {
+            const colors = { 'pending': 'warning', 'completed': 'success', 'rejected': 'danger', 'cancelled': 'info' };
+            return colors[status] || 'info';
+        }
+
+        function getStatusText(status) {
+            const texts = { 'pending': '⏳', 'completed': '✓', 'rejected': '✗', 'cancelled': '⏸' };
+            return texts[status] || status;
+        }
+
+        function getTxTypeLabel(status) {
+            if (status === 'referral_bonus') return '👥 Реферал';
+            if (status === 'completed') return '💸 Вывод';
+            if (status === 'pending') return '⏳ Заявка';
+            return '📝 Транзакция';
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            notification.style.background = type === 'success' ? 'var(--success)' : 'var(--danger)';
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        function haptic(type) {
+            if (tg.HapticFeedback) {
+                if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+                else if (type === 'error') tg.HapticFeedback.notificationOccurred('error');
+                else tg.HapticFeedback.impactOccurred('light');
+            }
+        }
+
+        document.getElementById('admin-pin').addEventListener('keypress', e => {
+            if (e.key === 'Enter') login();
+        });
+
+        setInterval(() => { if (isAdminLoggedIn) init(); }, 30000);
+    </script>
+</body>
+</html>

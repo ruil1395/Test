@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PEDRO Token Rewards</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            padding: 16px;
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 24px;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .admin-toggle {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            display: none;
+        }
+
+        .admin-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .admin-toggle.visible {
+            display: block;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .username {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .balance-card {
+            text-align: center;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .balance-amount {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .balance-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .task-card {
+            background: linear-gradient(145deg, var(--tg-theme-secondary-bg-color, #f8f9fa) 0%, var(--tg-theme-bg-color, #ffffff) 100%);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .task-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .task-card:active {
+            transform: scale(0.98);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .task-title {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .task-reward {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .task-description {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-bottom: 12px;
+        }
+
+        .task-type-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+            color: var(--tg-theme-text-color, #000);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .wallet-section {
+            background-color: var(--tg-theme-secondary-bg-color, #f5f5f5);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .wallet-input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--tg-theme-hint-color, #ccc);
+            border-radius: 10px;
+            font-size: 14px;
+            margin: 8px 0;
+            background-color: var(--tg-theme-bg-color, #fff);
+            color: var(--tg-theme-text-color, #000);
+        }
+
+        .wallet-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 16px;
+            background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+            border-radius: 12px;
+            padding: 4px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s;
+            background: transparent;
+            color: var(--tg-theme-text-color, #000);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.5;
+        }
+
+        .notification {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            animation: slideDown 0.3s ease;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .notification.success {
+            background: #4CAF50;
+        }
+
+        .notification.error {
+            background: #f44336;
+        }
+
+        .notification.info {
+            background: #2196F3;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translate(-50%, -100%);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, 0);
+                opacity: 1;
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .tx-amount {
+            font-weight: 600;
+        }
+
+        .tx-amount.positive {
+            color: #4CAF50;
+        }
+
+        .tx-status {
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .tx-status.pending {
+            background: #FFC107;
+            color: #000;
+        }
+
+        .tx-status.completed {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .tx-status.failed {
+            background: #f44336;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.5;
+        }
+
+        .token-info {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 12px;
+        }
+
+        .token-info strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="username">Привет, <span id="username">User</span>!</div>
+            <button id="admin-toggle-btn" class="admin-toggle" onclick="openAdminPanel()">
+                🔧 Админ
+            </button>
+        </div>
+        <div class="balance-card">
+            <div class="balance-amount"><span id="balance">0</span> PEDRO</div>
+            <div class="balance-label">Ваш баланс</div>
+        </div>
+    </div>
+
+    <div class="token-info">
+        🪙 <strong>PEDRO Token</strong> | Contract: <code id="contract-address">Loading...</code>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="showTab('tasks')">📋 Задания</button>
+        <button class="tab" onclick="showTab('wallet')">👛 Кошелек</button>
+        <button class="tab" onclick="showTab('donate')">💎 Донаты</button>
+        <button class="tab" onclick="showTab('referrals')">👥 Рефералы</button>
+        <button class="tab" onclick="showTab('history')">📜 История</button>
+    </div>
+
+    <div id="tasks-tab">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="completed-count">0</div>
+                <div class="stat-label">Выполнено</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pending-count">0</div>
+                <div class="stat-label">На проверке</div>
+            </div>
+        </div>
+
+        <div class="section-title">🎯 Доступные задания</div>
+        <div id="tasks-list">
+            <div class="loading">Загрузка заданий...</div>
+        </div>
+    </div>
+
+    <div id="wallet-tab" class="hidden">
+        <div class="wallet-section">
+            <div class="section-title">👛 TON Кошелек</div>
+            <p style="font-size: 14px; opacity: 0.7; margin-bottom: 12px;">
+                Привяжите кошелек для вывода токенов PEDRO
+            </p>
+            <input 
+                type="text" 
+                class="wallet-input" 
+                id="wallet-address"
+                placeholder="UQ... или EQ... (ваш TON адрес)"
+            />
+            <button class="btn btn-primary" onclick="saveWallet()">Сохранить кошелек</button>
+        </div>
+
+        <div class="wallet-section">
+            <div class="section-title">💸 Вывод токенов</div>
+            <p style="font-size: 14px; opacity: 0.7; margin-bottom: 12px;">
+                Минимальная сумма вывода: 100 PEDRO
+            </p>
+            <input 
+                type="number" 
+                class="wallet-input" 
+                id="withdraw-amount"
+                placeholder="Количество PEDRO"
+            />
+            <button class="btn btn-success" onclick="withdraw()">Вывести токены</button>
+        </div>
+
+        <div class="wallet-section">
+            <div class="section-title">ℹ️ О токене</div>
+            <p style="font-size: 14px; opacity: 0.7;">
+                <strong>Сеть:</strong> TON (The Open Network)<br>
+                <strong>Тип:</strong> Jetton Token<br>
+                <strong>Decimals:</strong> 9
+            </p>
+        </div>
+    </div>
+
+    <div id="donate-tab" class="hidden">
+        <div class="wallet-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <div class="section-title" style="color: white;">💎 Поддержать проект</div>
+            <p style="font-size: 14px; opacity: 0.9; margin-bottom: 16px;">
+                Ваш донат помогает развивать PEDRO Token Rewards!
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;">
+                <button class="btn btn-secondary" onclick="setDonateAmount(50)" style="background: rgba(255,255,255,0.2); color: white;">50</button>
+                <button class="btn btn-secondary" onclick="setDonateAmount(100)" style="background: rgba(255,255,255,0.2); color: white;">100</button>
+                <button class="btn btn-secondary" onclick="setDonateAmount(500)" style="background: rgba(255,255,255,0.2); color: white;">500</button>
+            </div>
+            <input 
+                type="number" 
+                class="wallet-input" 
+                id="donate-amount"
+                placeholder="Другая сумма (мин. 10 PEDRO)"
+                style="margin-bottom: 12px;"
+            />
+            <textarea 
+                class="wallet-input" 
+                id="donate-message"
+                rows="2"
+                placeholder="Пожелание (необязательно)"
+                style="margin-bottom: 12px;"
+            ></textarea>
+            <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 14px;">
+                <input type="checkbox" id="donate-anonymous" />
+                Анонимный донат
+            </label>
+            <button class="btn btn-success" onclick="donate()">💎 Задонатить</button>
+            
+            <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.3);">
+                <p style="font-size: 14px; margin-bottom: 12px; opacity: 0.9;">Или оплатите через:</p>
+                <button class="btn btn-secondary" onclick="togglePaymentProviders()" style="width: 100%; background: rgba(255,255,255,0.3); color: white;">
+                    💳 Оплатить картой / Crypto
+                </button>
+                
+                <!-- Провайдеры появляются здесь -->
+                <div id="payment-providers-inline" style="display: none; margin-top: 12px; grid-template-columns: repeat(2, 1fr); gap: 8px;">
+                    <!-- Заполняется JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <div class="wallet-section">
+            <div class="section-title">🎯 Цель сбора</div>
+            <div id="donation-goals">
+                <div class="loading">Загрузка...</div>
+            </div>
+        </div>
+
+        <div class="wallet-section">
+            <div class="section-title">🏆 Топ донатеров</div>
+            <div id="top-donors">
+                <div class="loading">Загрузка...</div>
+            </div>
+        </div>
+
+        <div class="wallet-section">
+            <div class="section-title">📊 Последние донаты</div>
+            <div id="recent-donations">
+                <div class="loading">Загрузка...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="referrals-tab" class="hidden">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="referrals-count">0</div>
+                <div class="stat-label">Приглашено</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="referrals-earned">0</div>
+                <div class="stat-label">Заработано PEDRO</div>
+            </div>
+        </div>
+
+        <div class="wallet-section">
+            <div class="section-title">🔗 Ваша реферальная ссылка</div>
+            <p style="font-size: 14px; opacity: 0.7; margin-bottom: 12px;">
+                Приглашайте друзей и получайте 100 PEDRO за каждого!
+            </p>
+            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <input
+                    type="text"
+                    class="wallet-input"
+                    id="referral-link"
+                    value="Загрузка..."
+                    readonly
+                    style="flex: 1;"
+                />
+                <button class="btn btn-primary" onclick="copyReferralLink()" style="width: auto; padding: 14px 20px;">
+                    📋 Копировать
+                </button>
+            </div>
+            <button class="btn btn-success" onclick="shareReferralLink()">
+                👥 Поделиться ссылкой
+            </button>
+        </div>
+
+        <div class="wallet-section">
+            <div class="section-title">📊 Список рефералов</div>
+            <div id="referrals-list">
+                <div class="loading">Загрузка...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="history-tab" class="hidden">
+        <div class="section-title">📜 История транзакций</div>
+        <div id="transactions-list">
+            <div class="loading">Загрузка истории...</div>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        // API URL - относительный путь для работы через proxy
+        const API_URL = '/api';
+        
+        // Telegram ID администратора
+        const ADMIN_TELEGRAM_ID = 441292958;
+        
+        let user = null;
+        let userTasks = [];
+
+        // Инициализация
+        async function init() {
+            const userDiv = document.getElementById('username');
+            
+            if (tg.initDataUnsafe?.user) {
+                userDiv.textContent = tg.initDataUnsafe.user.first_name;
+                
+                // Проверка на администратора
+                if (tg.initDataUnsafe.user.id === ADMIN_TELEGRAM_ID) {
+                    document.getElementById('admin-toggle-btn').classList.add('visible');
+                }
+                
+                try {
+                    // Создаем/получаем пользователя
+                    const response = await fetch(`${API_URL}/user`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            telegram_id: tg.initDataUnsafe.user.id,
+                            username: tg.initDataUnsafe.user.username
+                        })
+                    });
+                    
+                    if (response.ok) {
+                        user = await response.json();
+                        document.getElementById('balance').textContent = user.balance.toFixed(2);
+                        
+                        // Загружаем данные кошелька
+                        if (user.wallet_address) {
+                            document.getElementById('wallet-address').value = user.wallet_address;
+                        }
+                        
+                        // Загружаем задания и историю
+                        loadTasks();
+                        loadUserTasks();
+                        loadTransactions();
+                    } else {
+                        showNotification('Ошибка подключения к серверу', 'error');
+                    }
+                } catch (e) {
+                    console.error('Ошибка:', e);
+                    showNotification('Ошибка подключения к серверу', 'error');
+                }
+            } else {
+                showNotification('Откройте приложение через Telegram', 'error');
+            }
+
+            // Загружаем информацию о токене
+            loadTokenInfo();
+        }
+
+        // Загрузка информации о токене
+        async function loadTokenInfo() {
+            try {
+                const response = await fetch(`${API_URL}/token/info`);
+                const info = await response.json();
+                const contract = info.master_contract || 'EQBIFQLb...';
+                document.getElementById('contract-address').textContent = 
+                    contract.substring(0, 10) + '...' + contract.substring(contract.length - 8);
+            } catch (e) {
+                document.getElementById('contract-address').textContent = 'EQBIFQLb...2khnjhI';
+            }
+        }
+
+        // Загрузка заданий
+        async function loadTasks() {
+            try {
+                const response = await fetch(`${API_URL}/tasks`);
+                const tasks = await response.json();
+                
+                const tasksList = document.getElementById('tasks-list');
+                
+                if (tasks.length === 0) {
+                    tasksList.innerHTML = `
+                        <div class="empty-state">
+                            <div style="font-size: 48px; margin-bottom: 12px;">📭</div>
+                            <p>Заданий пока нет</p>
+                            <p style="font-size: 12px; margin-top: 8px;">Заходите позже!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                tasksList.innerHTML = tasks.map(task => {
+                    const isCompleted = userTasks.some(ut => ut.task_id === task.id && ut.status !== 'rejected');
+                    const statusClass = isCompleted ? 'btn-success' : 'btn-primary';
+                    const statusText = isCompleted ? '✓ Выполнено' : 'Выполнить';
+                    const disabled = isCompleted ? 'disabled' : '';
+                    
+                    // Экранируем данные для JSON в onclick
+                    const taskDataJson = JSON.stringify(task).replace(/"/g, '&quot;');
+
+                    return `
+                        <div class="task-card">
+                            <span class="task-type-badge">${getTaskTypeLabel(task.task_type)}</span>
+                            <div class="task-header">
+                                <div class="task-title">${task.title}</div>
+                                <div class="task-reward">+${task.reward} PEDRO</div>
+                            </div>
+                            <div class="task-description">${task.description}</div>
+                            <button class="btn ${statusClass}"
+                                    onclick="completeTask(${task.id}, this, ${taskDataJson})"
+                                    ${disabled}>
+                                ${statusText}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            } catch (e) {
+                document.getElementById('tasks-list').innerHTML = `
+                    <div class="empty-state">
+                        <p>Ошибка загрузки заданий</p>
+                        <p style="font-size: 12px;">Проверьте подключение к интернету</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Загрузка заданий пользователя
+        async function loadUserTasks() {
+            if (!user) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/user/${user.id}/tasks`);
+                if (response.ok) {
+                    userTasks = await response.json();
+                    
+                    // Обновляем статистику
+                    const completed = userTasks.filter(t => t.status === 'verified').length;
+                    const pending = userTasks.filter(t => t.status === 'pending').length;
+                    
+                    document.getElementById('completed-count').textContent = completed;
+                    document.getElementById('pending-count').textContent = pending;
+                    
+                    loadTasks(); // Перезагружаем с учётом статуса
+                }
+            } catch (e) {
+                console.error('Ошибка загрузки заданий:', e);
+            }
+        }
+
+        // Загрузка транзакций
+        async function loadTransactions() {
+            if (!user) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/transactions/${user.id}`);
+                const transactions = await response.json();
+                
+                const list = document.getElementById('transactions-list');
+                
+                if (transactions.length === 0) {
+                    list.innerHTML = `
+                        <div class="empty-state">
+                            <div style="font-size: 48px; margin-bottom: 12px;">📭</div>
+                            <p>История пуста</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                list.innerHTML = transactions.map(tx => {
+                    const isPositive = tx.status === 'completed';
+                    const statusLabel = {
+                        'pending': '⏳ На проверке',
+                        'completed': '✓ Завершено',
+                        'failed': '✗ Ошибка'
+                    }[tx.status] || tx.status;
+                    
+                    return `
+                        <div class="transaction-item">
+                            <div>
+                                <div class="tx-amount ${isPositive ? 'positive' : ''}">
+                                    ${tx.amount.toFixed(2)} PEDRO
+                                </div>
+                                <div style="font-size: 12px; opacity: 0.7;">
+                                    ${new Date(tx.created_at).toLocaleDateString()}
+                                </div>
+                            </div>
+                            <span class="tx-status ${tx.status}">${statusLabel}</span>
+                        </div>
+                    `;
+                }).join('');
+            } catch (e) {
+                document.getElementById('transactions-list').innerHTML = `
+                    <div class="empty-state">
+                        <p>Ошибка загрузки истории</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Выполнение задания с авто-верификацией
+        async function completeTask(taskId, btn, taskData = null) {
+            if (!user) {
+                showNotification('Пользователь не найден', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '⏳ Проверка...';
+
+            try {
+                // Сначала отправляем задание на проверку
+                const completeResponse = await fetch(`${API_URL}/task/complete`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: user.id,
+                        task_id: taskId
+                    })
+                });
+
+                if (!completeResponse.ok) {
+                    const error = await completeResponse.json();
+                    throw new Error(error.detail);
+                }
+
+                // Если есть данные о задании, пробуем авто-верификацию
+                if (taskData && taskData.task_type) {
+                    try {
+                        const verifyResponse = await fetch(`${API_URL}/task/auto-verify`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                user_id: user.id,
+                                task_id: taskId,
+                                task_type: taskData.task_type,
+                                required_data: taskData.required_data
+                            })
+                        });
+
+                        if (verifyResponse.ok) {
+                            const result = await verifyResponse.json();
+                            showNotification(result.message, 'success');
+                            
+                            // Обновляем баланс
+                            const balanceResponse = await fetch(`${API_URL}/user/${user.telegram_id}`);
+                            if (balanceResponse.ok) {
+                                const userData = await balanceResponse.json();
+                                document.getElementById('balance').textContent = userData.balance.toFixed(2);
+                            }
+                            
+                            btn.textContent = '✓ Выполнено';
+                            btn.classList.remove('btn-primary');
+                            btn.classList.add('btn-success');
+                            btn.disabled = true;
+                            
+                            // Обновляем статистику
+                            document.getElementById('completed-count').textContent = 
+                                parseInt(document.getElementById('completed-count').textContent) + 1;
+                            return;
+                        }
+                    } catch (verifyError) {
+                        // Авто-верификация не прошла, оставляем на проверке
+                        console.log('Авто-верификация не пройдена:', verifyError.message);
+                    }
+                }
+
+                // Если авто-верификация не прошла или не была нужна
+                showNotification('Задание отправлено на проверку!', 'info');
+                userTasks.push({ task_id: taskId, status: 'pending' });
+                document.getElementById('pending-count').textContent =
+                    parseInt(document.getElementById('pending-count').textContent) + 1;
+                btn.textContent = '⏳ На проверке';
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-secondary');
+                
+            } catch (e) {
+                btn.disabled = false;
+                btn.textContent = 'Выполнить';
+                showNotification(e.message || 'Ошибка выполнения задания', 'error');
+            }
+        }
+
+        // Сохранение кошелька
+        async function saveWallet() {
+            const address = document.getElementById('wallet-address').value.trim();
+            
+            if (!address.startsWith('UQ') && !address.startsWith('EQ')) {
+                showNotification('Неверный формат TON адреса (начинается с UQ или EQ)', 'error');
+                return;
+            }
+            
+            if (address.length < 40) {
+                showNotification('Слишком короткий адрес', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/user/wallet`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        telegram_id: tg.initDataUnsafe.user.id,
+                        wallet_address: address
+                    })
+                });
+                
+                if (response.ok) {
+                    showNotification('Кошелек сохранен!', 'success');
+                } else {
+                    const error = await response.json();
+                    throw new Error(error.detail);
+                }
+            } catch (e) {
+                showNotification(e.message || 'Ошибка сохранения', 'error');
+            }
+        }
+
+        // Вывод токенов
+        async function withdraw() {
+            const amount = parseFloat(document.getElementById('withdraw-amount').value);
+            
+            if (!amount || amount <= 0) {
+                showNotification('Введите корректную сумму', 'error');
+                return;
+            }
+            
+            if (amount < 100) {
+                showNotification('Минимальная сумма вывода: 100 PEDRO', 'error');
+                return;
+            }
+            
+            if (amount > user?.balance) {
+                showNotification('Недостаточно средств', 'error');
+                return;
+            }
+
+            const walletAddress = document.getElementById('wallet-address').value.trim();
+            if (!walletAddress) {
+                showNotification('Сначала привяжите кошелек', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/withdraw`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: user.id,
+                        amount: amount,
+                        wallet_address: walletAddress
+                    })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    showNotification('Заявка на вывод создана!', 'success');
+                    document.getElementById('withdraw-amount').value = '';
+                    
+                    // Обновляем баланс
+                    user.balance -= amount;
+                    document.getElementById('balance').textContent = user.balance.toFixed(2);
+                    
+                    loadTransactions();
+                } else {
+                    const error = await response.json();
+                    throw new Error(error.detail);
+                }
+            } catch (e) {
+                showNotification(e.message || 'Ошибка создания заявки', 'error');
+            }
+        }
+
+        // Переключение табов
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.getElementById('tasks-tab').classList.toggle('hidden', tabName !== 'tasks');
+            document.getElementById('wallet-tab').classList.toggle('hidden', tabName !== 'wallet');
+            document.getElementById('donate-tab').classList.toggle('hidden', tabName !== 'donate');
+            document.getElementById('referrals-tab').classList.toggle('hidden', tabName !== 'referrals');
+            document.getElementById('history-tab').classList.toggle('hidden', tabName !== 'history');
+
+            if (tabName === 'history') {
+                loadTransactions();
+            }
+            if (tabName === 'referrals') {
+                loadReferrals();
+            }
+            if (tabName === 'donate') {
+                loadDonationGoals();
+                loadTopDonors();
+                loadRecentDonations();
+            }
+        }
+
+        // Установка суммы доната
+        function setDonateAmount(amount) {
+            document.getElementById('donate-amount').value = amount;
+        }
+
+        // Загрузка целей сбора
+        async function loadDonationGoals() {
+            try {
+                const response = await fetch(`${API_URL}/donations/goals`);
+                const goals = await response.json();
+                
+                const container = document.getElementById('donation-goals');
+                
+                if (goals.length === 0) {
+                    container.innerHTML = '<p style="opacity: 0.7;">Целей пока нет</p>';
+                    return;
+                }
+
+                container.innerHTML = goals.map(goal => `
+                    <div style="margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <strong>${goal.title}</strong>
+                            <span>${goal.current_amount} / ${goal.target_amount} PEDRO</span>
+                        </div>
+                        <div style="background: #e0e0e0; border-radius: 10px; height: 20px; overflow: hidden;">
+                            <div style="background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); height: 100%; width: ${goal.progress}%; transition: width 0.3s;"></div>
+                        </div>
+                        <div style="text-align: right; font-size: 12px; margin-top: 4px; opacity: 0.7;">${goal.progress}%</div>
+                        ${goal.description ? `<p style="font-size: 13px; margin-top: 8px; opacity: 0.7;">${goal.description}</p>` : ''}
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.error('Ошибка:', e);
+            }
+        }
+
+        // Загрузка топа донатеров
+        async function loadTopDonors() {
+            try {
+                const response = await fetch(`${API_URL}/donations/top`);
+                const donors = await response.json();
+                
+                const container = document.getElementById('top-donors');
+                
+                if (donors.length === 0) {
+                    container.innerHTML = '<p style="opacity: 0.7;">Пока нет донатеров</p>';
+                    return;
+                }
+
+                container.innerHTML = donors.map((donor, index) => `
+                    <div class="transaction-item">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 30px; height: 30px; border-radius: 50%; background: ${index === 0 ? '#FFD700' : index === 1 ? '#C0C0C0' : index === 2 ? '#CD7F32' : '#e0e0e0'}; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">
+                                ${index + 1}
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">@${donor.username}</div>
+                                ${donor.badge ? `<div style="font-size: 12px; opacity: 0.7;">${donor.badge}</div>` : ''}
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-weight: 600; color: #667eea;">${donor.total_donated} PEDRO</div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.error('Ошибка:', e);
+            }
+        }
+
+        // Загрузка последних донатов
+        async function loadRecentDonations() {
+            try {
+                const response = await fetch(`${API_URL}/donations`);
+                const donations = await response.json();
+                
+                const container = document.getElementById('recent-donations');
+                
+                if (donations.length === 0) {
+                    container.innerHTML = '<p style="opacity: 0.7;">Пока нет донатов</p>';
+                    return;
+                }
+
+                container.innerHTML = donations.map(d => `
+                    <div class="transaction-item">
+                        <div>
+                            <div style="font-weight: 600;">
+                                ${d.badge ? `<span style="margin-right: 4px;">${d.badge}</span>` : ''}
+                                ${d.username}
+                            </div>
+                            ${d.message ? `<div style="font-size: 12px; opacity: 0.7; margin-top: 4px;">"${d.message}"</div>` : ''}
+                            <div style="font-size: 12px; opacity: 0.5;">${new Date(d.created_at).toLocaleDateString()}</div>
+                        </div>
+                        <div style="font-weight: 600; color: #667eea;">+${d.amount} PEDRO</div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.error('Ошибка:', e);
+            }
+        }
+
+        // Отправка доната
+        async function donate() {
+            const amount = parseFloat(document.getElementById('donate-amount').value);
+            const message = document.getElementById('donate-message').value;
+            const isAnonymous = document.getElementById('donate-anonymous').checked;
+
+            if (!amount || amount < 10) {
+                showNotification('Минимальный донат: 10 PEDRO', 'error');
+                return;
+            }
+
+            if (!user) {
+                showNotification('Пользователь не найден', 'error');
+                return;
+            }
+
+            if (amount > user.balance) {
+                showNotification('Недостаточно средств', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/donate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: user.id,
+                        amount: amount,
+                        message: message || null,
+                        is_anonymous: isAnonymous
+                    })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    showNotification(result.message, 'success');
+                    
+                    // Обновляем баланс
+                    user.balance -= amount;
+                    document.getElementById('balance').textContent = user.balance.toFixed(2);
+                    
+                    // Очищаем форму
+                    document.getElementById('donate-amount').value = '';
+                    document.getElementById('donate-message').value = '';
+                    document.getElementById('donate-anonymous').checked = false;
+                    
+                    // Перезагружаем данные
+                    loadDonationGoals();
+                    loadTopDonors();
+                    loadRecentDonations();
+                } else {
+                    const error = await response.json();
+                    throw new Error(error.detail);
+                }
+            } catch (e) {
+                showNotification(e.message || 'Ошибка отправки доната', 'error');
+            }
+        }
+
+        // Загрузка рефералов
+        async function loadReferrals() {
+            if (!user) return;
+
+            try {
+                // Получить реферальную информацию
+                const response = await fetch(`${API_URL}/referral/${user.telegram_id}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('referral-link').value = data.referral_link;
+                    document.getElementById('referrals-count').textContent = data.total_referrals;
+                    document.getElementById('referrals-earned').textContent = data.earned.toFixed(0);
+                }
+
+                // Получить список рефералов
+                const listResponse = await fetch(`${API_URL}/referrals/${user.telegram_id}/list`);
+                if (listResponse.ok) {
+                    const referrals = await listResponse.json();
+                    const list = document.getElementById('referrals-list');
+
+                    if (referrals.length === 0) {
+                        list.innerHTML = `
+                            <div class="empty-state">
+                                <div style="font-size: 48px; margin-bottom: 12px;">👥</div>
+                                <p>Пока нет рефералов</p>
+                                <p style="font-size: 12px; margin-top: 8px;">Приглашайте друзей!</p>
+                            </div>
+                        `;
+                    } else {
+                        list.innerHTML = referrals.map(ref => `
+                            <div class="transaction-item">
+                                <div>
+                                    <div style="font-weight: 600;">@${ref.username || 'Аноним'}</div>
+                                    <div style="font-size: 12px; opacity: 0.7;">
+                                        ${new Date(ref.joined_at).toLocaleDateString()}
+                                    </div>
+                                </div>
+                                <span class="tx-status completed">+100 PEDRO</span>
+                            </div>
+                        `).join('');
+                    }
+                }
+            } catch (e) {
+                console.error('Ошибка загрузки рефералов:', e);
+            }
+        }
+
+        // Копирование реферальной ссылки
+        function copyReferralLink() {
+            const link = document.getElementById('referral-link').value;
+            navigator.clipboard.writeText(link).then(() => {
+                showNotification('Ссылка скопирована!', 'success');
+            }).catch(() => {
+                showNotification('Ошибка копирования', 'error');
+            });
+        }
+
+        // Публикация реферальной ссылки
+        function shareReferralLink() {
+            const link = document.getElementById('referral-link').value;
+            const text = `🎮 Присоединяйся к PEDRO Token Rewards!\n\nВыполняй задания и получай токены PEDRO.\n\nЗарегистрируйся по моей ссылке: ${link}`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'PEDRO Token Rewards',
+                    text: text,
+                    url: link
+                }).catch(() => {});
+            } else {
+                // Fallback для Telegram
+                tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('Присоединяйся к PEDRO Token Rewards!')}`);
+            }
+        }
+
+        // Тип задания (label)
+        function getTaskTypeLabel(type) {
+            const labels = {
+                'subscribe': '📢 Подписка',
+                'invite': '👥 Приглашение',
+                'view': '👁️ Просмотр',
+                'share': '🔄 Репост',
+                'join': '💬 Вступить'
+            };
+            return labels[type] || type;
+        }
+
+        // Открытие админ панели
+        function openAdminPanel() {
+            // Вибрация при нажатии
+            if (tg.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred('light');
+            }
+            
+            // Подтверждение
+            tg.showConfirm(
+                'Перейти в панель администратора?',
+                function(confirmed) {
+                    if (confirmed) {
+                        // Открываем админ панель в том же окне
+                        window.location.href = '/admin';
+                    }
+                }
+            );
+        }
+
+        // Уведомления
+        function showNotification(message, type) {
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // ==================== PAYMENT PROVIDERS ====================
+        let paymentProvidersLoaded = false;
+
+        function togglePaymentProviders() {
+            const container = document.getElementById('payment-providers-inline');
+            const isHidden = container.style.display === 'none' || container.style.display === '';
+            
+            if (isHidden) {
+                // Показать провайдеров
+                if (!paymentProvidersLoaded) {
+                    loadInlinePaymentProviders();
+                    paymentProvidersLoaded = true;
+                }
+                container.style.display = 'grid';
+            } else {
+                container.style.display = 'none';
+            }
+        }
+
+        function loadInlinePaymentProviders() {
+            const providers = [
+                { id: 'direct_ton', name: 'TON Direct', icon: '💎', commission: '0%', currencies: ['TON'] },
+                { id: 'cryptobot', name: 'CryptoBot', icon: '🤖', commission: '1%', currencies: ['TON', 'USDT', 'BTC', 'ETH'] },
+                { id: 'cryptomus', name: 'Cryptomus', icon: '🦎', commission: '0.4%', currencies: ['USDT', 'TON', 'BTC'] },
+                { id: 'aaio', name: 'AAIO', icon: '💳', commission: '2-4%', currencies: ['RUB', 'USD', 'EUR'] }
+            ];
+
+            const container = document.getElementById('payment-providers-inline');
+            container.innerHTML = providers.map(p => `
+                <div onclick="selectAndPay('${p.id}')" style="
+                    padding: 12px;
+                    background: rgba(255,255,255,0.2);
+                    border: 1px solid rgba(255,255,255,0.3);
+                    border-radius: 10px;
+                    cursor: pointer;
+                    text-align: center;
+                    transition: all 0.3s;
+                " onmouseover="this.style.background='rgba(255,255,255,0.3)'; this.style.transform='translateY(-2px)'" 
+                   onmouseout="this.style.background='rgba(255,255,255,0.2)'; this.style.transform='translateY(0)'">
+                    <div style="font-size: 24px; margin-bottom: 4px;">${p.icon}</div>
+                    <div style="font-weight: 600; font-size: 13px;">${p.name}</div>
+                    <div style="font-size: 11px; opacity: 0.8;">${p.commission}</div>
+                </div>
+            `).join('');
+        }
+
+        async function selectAndPay(providerId) {
+            const amount = parseFloat(document.getElementById('donate-amount').value) || 100;
+            
+            if (!user) {
+                showNotification('Сначала войдите в приложение', 'error');
+                return;
+            }
+
+            // Показываем индикатор загрузки
+            showNotification('Создаю платеж...', 'info');
+
+            try {
+                const response = await fetch(`${API_URL}/payment/create`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: user.id,
+                        amount_pedro: amount,
+                        currency: 'TON', // Default currency
+                        payment_type: providerId
+                    })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    
+                    // Перенаправление на оплату
+                    if (result.payment_url) {
+                        // Открываем платежный шлюз в новом окне
+                        window.open(result.payment_url, '_blank');
+                        showNotification('Переход к оплате...', 'success');
+                    } else if (result.pay_address) {
+                        // Прямой перевод - показываем инструкцию
+                        const instruction = `
+💳 Оплата через ${providerId}
+
+Сумма: ${result.amount} ${result.currency}
+Адрес: ${result.pay_address}
+
+Скопируйте адрес и отправьте сумму.
+После оплаты нажмите "Я оплатил" в истории.
+                        `;
+                        alert(instruction);
+                        
+                        // Копируем адрес в буфер
+                        navigator.clipboard.writeText(result.pay_address);
+                        showNotification('Адрес скопирован!', 'success');
+                    }
+                } else {
+                    const error = await response.json();
+                    throw new Error(error.detail);
+                }
+            } catch (e) {
+                showNotification(e.message || 'Ошибка создания платежа', 'error');
+            }
+        }
+
+        async function createPayment() {
+            const amount = parseFloat(document.getElementById('pay-amount').value);
+            const currency = document.getElementById('pay-currency').value;
+            
+            if (!amount || amount < 10) {
+                showNotification('Минимальная сумма: 10 PEDRO', 'error');
+                return;
+            }
+
+            if (!selectedProvider) {
+                showNotification('Выберите платежную систему', 'error');
+                return;
+            }
+
+            if (!user) {
+                showNotification('Пользователь не найден', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/payment/create`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: user.id,
+                        amount_pedro: amount,
+                        currency: currency,
+                        payment_type: selectedProvider
+                    })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    currentPaymentId = result.payment_id;
+
+                    // Показать инструкцию
+                    const instructionDiv = document.getElementById('payment-instruction');
+                    const detailsP = document.getElementById('payment-details');
+
+                    if (result.mode === 'direct' || result.mode === 'manual') {
+                        detailsP.innerHTML = `
+                            <strong>💰 Сумма:</strong> ${result.amount} ${result.currency}<br>
+                            <strong>📍 Адрес:</strong> <code style="word-break: break-all;">${result.pay_address}</code><br>
+                            <strong>🎁 Вы получите:</strong> ${amount} PEDRO<br><br>
+                            <em>Срок оплаты: 30 минут</em>
+                        `;
+                    } else if (result.payment_url) {
+                        detailsP.innerHTML = `
+                            <strong>💰 Сумма:</strong> ${result.amount} ${result.currency}<br>
+                            <strong>🔗 Ссылка:</strong> <a href="${result.payment_url}" target="_blank">${result.payment_url}</a><br>
+                            <strong>🎁 Вы получите:</strong> ${amount} PEDRO<br><br>
+                            <button class="btn btn-primary" onclick="window.open('${result.payment_url}', '_blank')" style="margin-top: 12px;">
+                                🌐 Перейти к оплате
+                            </button>
+                        `;
+                    }
+
+                    instructionDiv.style.display = 'block';
+                    showNotification('Платеж создан!', 'success');
+                } else {
+                    const error = await response.json();
+                    throw new Error(error.detail);
+                }
+            } catch (e) {
+                showNotification(e.message || 'Ошибка создания платежа', 'error');
+            }
+        }
+
+        function copyPaymentAddress() {
+            const address = document.querySelector('#payment-details code');
+            if (address) {
+                navigator.clipboard.writeText(address.textContent);
+                showNotification('Адрес скопирован!', 'success');
+            } else {
+                const link = document.querySelector('#payment-details a');
+                if (link) {
+                    navigator.clipboard.writeText(link.href);
+                    showNotification('Ссылка скопирована!', 'success');
+                }
+            }
+        }
+
+        async function confirmPaymentTransfer() {
+            if (!currentPaymentId) return;
+
+            const txHash = prompt('Введите хэш транзакции (обязательно для подтверждения):') || '';
+            
+            if (!txHash) {
+                showNotification('Введите хэш транзакции для подтверждения оплаты', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/payment/${currentPaymentId}/confirm`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        payment_id: currentPaymentId,
+                        transaction_hash: txHash
+                    })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    showNotification(
+                        'Платеж отправлен на проверку!\n\n' +
+                        'Администратор проверит транзакцию и начислит PEDRO.\n' +
+                        'Обычно это занимает 5-15 минут.',
+                        'success'
+                    );
+                    closePaymentModal();
+                    
+                    // Не начисляем сразу - ждем подтверждения админа
+                    // user.balance обновится после одобрения админом
+                } else {
+                    const error = await response.json();
+                    throw new Error(error.detail);
+                }
+            } catch (e) {
+                showNotification(e.message || 'Ошибка подтверждения', 'error');
+            }
+        }
+
+        // Запуск
+        init();
+    </script>
+
+    <!-- Модальное окно оплаты -->
+    <div id="payment-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>💳 Оплата картой / Crypto</h3>
+                <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+            </div>
+
+            <div class="form-group">
+                <label>Сумма (PEDRO):</label>
+                <input type="number" id="pay-amount" class="wallet-input" value="100" min="10" onchange="updateConversion()">
+            </div>
+
+            <div class="form-group">
+                <label>Выберите способ оплаты:</label>
+                <div id="payment-providers" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px;">
+                    <!-- Заполняется JavaScript -->
+                </div>
+            </div>
+
+            <div id="payment-details-section" style="display: none; margin-top: 16px;">
+                <div class="form-group">
+                    <label>Валюта:</label>
+                    <select id="pay-currency" class="wallet-input" onchange="updateConversion()"></select>
+                </div>
+
+                <div id="conversion-info" style="padding: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; color: white; margin-bottom: 16px;">
+                    <div style="font-size: 14px; opacity: 0.9;">Вы платите:</div>
+                    <div style="font-size: 24px; font-weight: bold;" id="conversion-amount">0.00 TON</div>
+                    <div style="font-size: 12px; opacity: 0.8; margin-top: 4px;">+ комиссия сети ~0.01 TON</div>
+                </div>
+
+                <button class="btn btn-success" onclick="createPayment()" style="width: 100%;">
+                    💳 Создать платеж
+                </button>
+            </div>
+
+            <div id="payment-instruction" style="display: none; margin-top: 16px; padding: 16px; background: #f5f5f5; border-radius: 12px;">
+                <h4 style="margin-bottom: 12px;">📤 Инструкция по оплате:</h4>
+                <p id="payment-details" style="font-size: 14px; line-height: 1.6;"></p>
+                <div style="margin-top: 12px; display: flex; gap: 8px;">
+                    <button class="btn btn-primary btn-small" onclick="copyPaymentAddress()">📋 Копировать</button>
+                    <button class="btn btn-success btn-small" onclick="confirmPaymentTransfer()">✅ Я оплатил</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

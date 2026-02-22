@@ -1,0 +1,13 @@
+version: 2
+authtoken: 39wMJlghChGf6QybhIPDQXyWARQ_63cp3JQPEMr6cmgKSUKCN
+
+tunnels:
+  frontend:
+    addr: 5173
+    proto: http
+    rewrite_host_header: true
+  
+  backend:
+    addr: 8000
+    proto: http
+    rewrite_host_header: true

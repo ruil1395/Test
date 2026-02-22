@@ -1,0 +1,322 @@
+[
+  {
+    "project_name": "Sherlock - Поиск пользователей",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Sherlock - Поиск пользователей.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Aleph - Расследования",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Aleph - Расследования.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "OSINT Framework",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/OSINT Framework.md",
+    "has_github_info": false
+  },
+  {
+    "project_name": "OWASP ZAP - Сканер уязвимостей",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/OWASP ZAP - Сканер уязвимостей.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "DefectDojo - Управление уязвимостями",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/DefectDojo - Управление уязвимостями.md",
+    "has_github_info": false
+  },
+  {
+    "project_name": "Wazuh - SIEM/XDR",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Wazuh - SIEM_XDR.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Nmap - Сканер сети",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Nmap - Сканер сети.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Wireshark - Анализ трафика",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Wireshark - Анализ трафика.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Netdata - Мониторинг сети",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Netdata - Мониторинг сети.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "jq - JSON процессор",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/jq - JSON процессор.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "bat - улучшенный cat",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/bat - улучшенный cat.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "fzf - Поиск файлов",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/fzf - Поиск файлов.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "VS Code - Редактор кода",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/VS Code - Редактор кода.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Git - Контроль версий",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Git - Контроль версий.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Docker Compose",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Docker Compose.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "sherlock",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/sherlock.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "nmap",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/nmap.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "jq",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/jq.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Photon",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Photon.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "theHarvester",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/theHarvester.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Responder",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Responder.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Sublist3r",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Sublist3r.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "osmedeus",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/osmedeus.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Metasploit Framework",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Metasploit Framework.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "ctf-katana",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/ctf-katana.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "sqlmap",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/sqlmap.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "wifiphisher",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/wifiphisher.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "LaZagne",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/LaZagne.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "masscan",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/masscan.md",
+    "has_github_info": false
+  },
+  {
+    "project_name": "aircrack-ng",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/aircrack-ng.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "hashcat",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/hashcat.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "rspamd",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/rspamd.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "nDPI",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/nDPI.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "cli",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/cli.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "fd",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/fd.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "ripgrep",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/ripgrep.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "fzf",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/fzf.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "lsd",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/lsd.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "neovim",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/neovim.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "tmux",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/tmux.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "ohmyzsh",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/ohmyzsh.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "starship",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/starship.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "CodeQL",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/CodeQL.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "OpenSSF Scorecards",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/OpenSSF Scorecards.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Keycloak",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Keycloak.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Telethon",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Telethon.md",
+    "has_github_info": false
+  },
+  {
+    "project_name": "PVS-Studio",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/PVS-Studio.md",
+    "has_github_info": false
+  },
+  {
+    "project_name": "PayloadsAllTheThings",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/PayloadsAllTheThings.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "h4cker",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/h4cker.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "dirsearch",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/dirsearch.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "THC-Hydra",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/THC-Hydra.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Sn1per",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Sn1per.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Commando VM",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Commando VM.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "OWASP WSTG",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/OWASP WSTG.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Web-Check",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Web-Check.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Awesome-OSINT",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Awesome-OSINT.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Social-Analyzer",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Social-Analyzer.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Maigret",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Maigret.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "GHunt",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/GHunt.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "SpiderFoot",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/SpiderFoot.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "PhoneInfoga",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/PhoneInfoga.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Amass",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Amass.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "Subfinder",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/Subfinder.md",
+    "has_github_info": true
+  },
+  {
+    "project_name": "holehe",
+    "file": "/workspaces/Test/github-runner/generated_readmes/readmes_ru/holehe.md",
+    "has_github_info": true
+  }
+]

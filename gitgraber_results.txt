@@ -1,0 +1,329 @@
+# 🔍 Результаты сканирования gitGraber
+**Дата:** 20 февраля 2026  
+**Запрос:** password  
+**Всего найдено:** 302 потенциальных секрета
+
+---
+
+## 📊 Статистика по типам секретов
+
+| Тип | Количество |
+|-----|------------|
+| 🔑 SIMPLE PASSWORDS | 105 |
+| 🐘 PHP PASSWORDS | 72 |
+| 👤 USERNAMES | 54 |
+| 🔐 BASIC AUTH | 29 |
+| 🗝️ PRIVATE KEYS | 7 |
+| 🌐 GOOGLE (GCP/OAuth) | 7 |
+| 🛰️ ORB INTELLIGENCE | 5 |
+| ☁️ YANDEX AWS | 4 |
+| 📱 TWILIO | 4 |
+| 🎁 GENERIC SECRET | 3 |
+| 🪣 AWS | 3 |
+| 💬 SLACK | 2 |
+| 🔒 BLOWFISH | 2 |
+| 🟦 SQUARE | 1 |
+| ⚙️ SIDEKIQ | 1 |
+| 📦 SHIPPO | 1 |
+| 📧 SENDGRID | 1 |
+| 🏗️ JENKINS | 1 |
+
+---
+
+## 🎯 КРИТИЧНЫЕ НАХОДКИ
+
+### 🔑 AWS Ключи
+
+```
+[!] POSSIBLE AWS CLIENT ID TOKEN FOUND
+[+] Commit (727 дней назад) : 2024-02-24T06:15:41Z
+[+] RAW URL : https://raw.githubusercontent.com/robert1948/django-on-ec2/b42f22259524520ae2603ceced13aba1b29c1b63/AWS.txt
+[+] Token : AKIAW3MEFBJAGHDIJ4MJ
+[+] Repository URL : https://github.com/robert1948/django-on-ec2
+```
+
+---
+
+### 📱 Twilio Токены
+
+```
+[!] POSSIBLE TWILIO TOKEN FOUND
+[+] Commit (322 дня назад) : 2025-04-04T10:47:02Z
+[+] RAW URL : https://raw.githubusercontent.com/Minhal128/Backend/309c9d83f3a157d0c390e9f994314c2ea0c462b3/env.txt
+[+] Token : AC5e9f2ace47781317385adb567d3de891:1ec64ba887cb520a074683c94076762e
+[+] Repository URL : https://github.com/Minhal128/Backend
+```
+
+```
+[!] POSSIBLE TWILIO TOKEN FOUND
+[+] Commit (59 дней назад) : 2025-12-23T11:50:15Z
+[+] RAW URL : https://raw.githubusercontent.com/Utkarsh3042/EchoMind/75d4ecf3b5ab3bdfc15e3ca6b2e493a60cb99fd3/name.txt
+[+] Token : AC0d0e5ae71761143fc0aa43b060c2f8bf:8ebd27375b27a0bcab797c849d543a9b
+[+] Repository URL : https://github.com/Utkarsh3042/EchoMind
+```
+
+```
+[!] POSSIBLE TWILIO TOKEN FOUND
+[+] Commit (569 дней назад) : 2024-07-31T13:21:31Z
+[+] RAW URL : https://raw.githubusercontent.com/umeshanandh/SMART-INDUSTRIAL-WORKWEAR-FOR-TYRE-MANUFACTURING-INDUSTRIES-/a271b21c07a9a08cb07b16f76d2dda062bf2c170/code.txt
+[+] Token : ACba60831134cf224eef3954bdb6953fe7:31800f87de7bd7b336145c4d930da1d1
+[+] Repository URL : https://github.com/umeshanandh/SMART-INDUSTRIAL-WORKWEAR-FOR-TYRE-MANUFACTURING-INDUSTRIES-
+```
+
+---
+
+### 📧 SendGrid API Key
+
+```
+[!] POSSIBLE SENDGRID API KEY TOKEN FOUND
+[+] Commit (456 дней назад) : 2024-11-21T14:23:39Z
+[+] RAW URL : https://raw.githubusercontent.com/datainsider-co/rocket-bi/4a6d86c2b8b43bdf5de52de198f6c5e87794fe63/server/conf/production.conf
+[+] Token : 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
+[+] Repository URL : https://github.com/datainsider-co/rocket-bi
+```
+
+---
+
+### 🗝️ Приватные ключи
+
+```
+[!] POSSIBLE PRIVATE KEYS TOKEN FOUND
+[+] Commit (371 день назад) : 2025-02-14T15:12:35Z
+[+] RAW URL : https://raw.githubusercontent.com/dspereira/42Cursus-transcendence/6d038c7fc77c3939534d1f10263614e9b221bd9b/env.md
+[+] Token : -----BEGIN RSA PRIVATE KEY-----
+[+] Repository URL : https://github.com/dspereira/42Cursus-transcendence
+```
+
+```
+[!] POSSIBLE PRIVATE KEYS TOKEN FOUND
+[+] Commit (27 дней назад) : 2026-01-24T14:37:59Z
+[+] RAW URL : https://raw.githubusercontent.com/wunderwuzzi23/scratch/733a99a6b06f2b3ebcce6370c8ca7bce7fb89315/creds.md
+[+] Token : -----BEGIN PRIVATE KEY-----
+[+] Repository URL : https://github.com/wunderwuzzi23/scratch
+```
+
+```
+[!] POSSIBLE PRIVATE KEYS TOKEN FOUND
+[+] Commit (165 дней назад) : 2025-09-09T00:42:40Z
+[+] RAW URL : https://raw.githubusercontent.com/rembertdesigns/Programming-Language-Tutorials/95bdecafa77f6a8458190f6c2727c1268d29a299/YAML.txt
+[+] Token : -----BEGIN RSA PRIVATE KEY-----
+[+] Repository URL : https://github.com/rembertdesigns/Programming-Language-Tutorials
+```
+
+---
+
+### 💬 Slack Токены
+
+```
+[!] POSSIBLE SLACK TOKEN TOKEN FOUND
+[+] Commit (489 дней назад) : 2024-10-19T02:31:10Z
+[+] RAW URL : https://raw.githubusercontent.com/HacktivistRO/Bug-Bounty-Wordlists/366559e13bf8fdd3d5e95f99a5038a3c64d09734/Wordlists/github-dorks-for-secrets.txt
+[+] Token : xoxp-
+[+] Repository URL : https://github.com/HacktivistRO/Bug-Bounty-Wordlists
+```
+
+```
+[!] POSSIBLE SLACK TOKEN TOKEN FOUND
+[+] Commit (112 дней назад) : 2025-10-31T10:17:56Z
+[+] RAW URL : https://raw.githubusercontent.com/Poornima-keadata/new_superset/7352a972cd2690539c19be56756c95794a2bc20e/setup.md
+[+] Token : xoxb-
+[+] Repository URL : https://github.com/Poornima-keadata/new_superset
+```
+
+---
+
+### 🔐 Basic Auth (Пароли в URL)
+
+```
+[!] POSSIBLE BASIC AUTH TOKEN FOUND
+[+] Commit (513 дней назад) : 2024-09-25T06:00:54Z
+[+] RAW URL : https://raw.githubusercontent.com/lima-renan/solarie/e49888c72eefcc50b00375f779dcc4f6e0e392a2/env.txt
+[+] Token : //root:toor@
+[+] Repository URL : https://github.com/lima-renan/solarie
+```
+
+```
+[!] POSSIBLE BASIC AUTH TOKEN FOUND
+[+] Commit (322 дня назад) : 2025-04-04T10:47:02Z
+[+] RAW URL : https://raw.githubusercontent.com/Minhal128/Backend/309c9d83f3a157d0c390e9f994314c2ea0c462b3/env.txt
+[+] Token : //booalikazmi442:notissueforme@
+[+] Repository URL : https://github.com/Minhal128/Backend
+```
+
+```
+[!] POSSIBLE BASIC AUTH CREDENTIALS TOKEN FOUND
+[+] Commit (322 дня назад) : 2025-04-04T10:47:02Z
+[+] RAW URL : https://raw.githubusercontent.com/Minhal128/Backend/309c9d83f3a157d0c390e9f994314c2ea0c462b3/env.txt
+[+] Token : ://booalikazmi442:notissueforme@cluster0.gwkyr
+[+] Repository URL : https://github.com/Minhal128/Backend
+```
+
+---
+
+### 🌐 Google (GCP/OAuth)
+
+```
+[!] POSSIBLE GOOGLE (GCP) SERVICE-ACCOUNT TOKEN FOUND
+[+] Commit (524 дня назад) : 2024-09-14T09:42:23Z
+[+] RAW URL : https://raw.githubusercontent.com/iamdk26/bugbounty/13e0fe64627fc9f01a2889fd5a6a6616132b184a/mastergitdorks.txt
+[+] Token : type\: \service_account
+[+] Repository URL : https://github.com/iamdk26/bugbounty
+```
+
+```
+[!] POSSIBLE GOOGLE DRIVE OAUTH TOKEN FOUND
+[+] Commit (456 дней назад) : 2024-11-21T14:23:39Z
+[+] RAW URL : https://raw.githubusercontent.com/datainsider-co/rocket-bi/4a6d86c2b8b43bdf5de52de198f6c5e87794fe63/server/conf/production.conf
+[+] Token : 147123631762-p2149desosmqr59un7mbjm2p65k566gh.apps.googleusercontent.com
+[+] Repository URL : https://github.com/datainsider-co/rocket-bi
+```
+
+---
+
+### 🟦 Square API Key
+
+```
+[!] POSSIBLE SQUARE API KEY TOKEN FOUND
+[+] Commit (0 часов назад) : 2026-02-20T12:32:35Z
+[+] RAW URL : https://raw.githubusercontent.com/felddy/foundryvtt-docker/4f828e861b19f6228fa3eea9ce9bb24687b778fb/README.md
+[+] Token : EAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAIdpAAQAAAABAA
+[+] Repository URL : https://github.com/felddy/foundryvtt-docker
+```
+
+---
+
+### 📦 Shippo API Key
+
+```
+[!] POSSIBLE SHIPPO API KEY, ACCESS TOKEN, CUSTOM ACCESS TOKEN, PRIVATE APP ACCESS TOKEN & SHARED SECRET TOKEN FOUND
+[+] Commit (456 дней назад) : 2024-11-21T14:23:39Z
+[+] RAW URL : https://raw.githubusercontent.com/datainsider-co/rocket-bi/4a6d86c2b8b43bdf5de52de198f6c5e87794fe63/server/conf/production.conf
+[+] Token : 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
+[+] Repository URL : https://github.com/datainsider-co/rocket-bi
+```
+
+---
+
+### ☁️ Yandex AWS Token
+
+```
+[!] POSSIBLE YANDEX AWS ACCESS TOKEN TOKEN FOUND
+[+] Commit (729 дней назад) : 2024-02-22T02:17:05Z
+[+] RAW URL : https://raw.githubusercontent.com/kitti789/MAXKII/f793a97f8ea33ae28b20a5099f1c72b4b89aa113/DCA.txt
+[+] Token : YCjzL-oorEeIpf2FoCoylDbUhjFbhiVJx9TotbzI
+[+] Repository URL : https://github.com/kitti789/MAXKII
+```
+
+---
+
+### 🏗️ Jenkins Credentials
+
+```
+[!] POSSIBLE JENKINS CREDS TOKEN FOUND
+[+] Commit (615 дней назад) : 2024-06-15T08:13:12Z
+[+] RAW URL : https://raw.githubusercontent.com/Frunze49/MeowView/dbe6e07e3d7365a35423432fd89a77b73b99c237/out.txt
+[+] Token : pre{}
+[+] Repository URL : https://github.com/Frunze49/MeowView
+```
+
+---
+
+### 🔒 Blowfish Hash
+
+```
+[!] POSSIBLE BLOWFISH TOKEN FOUND
+[+] Commit (79 дней назад) : 2025-12-03T13:05:54Z
+[+] RAW URL : https://raw.githubusercontent.com/LiveXY/elearning/7f4b151ed2845f27f3f1fc82e6ff4004c86366cb/go.txt
+[+] Token : $2y$10$zEP6oofmXFeHaeMfBNLnP.DO8m.H.Mwhd24/TOX2MWLxAExXi4qgi
+[+] Repository URL : https://github.com/LiveXY/elearning
+```
+
+---
+
+### ⚙️ Sidekiq Secret
+
+```
+[!] POSSIBLE SIDEKIQ SECRET TOKEN FOUND
+[+] Commit (2448 дней назад) : 2019-06-09T19:53:46Z
+[+] RAW URL : https://raw.githubusercontent.com/lucky-luk3/ActiveDirectory/a62e65fbd6cf759ea213ae7d4f13841023daf7f9/notas.md
+[+] Token : 00000000:003f22c4
+[+] Repository URL : https://github.com/lucky-luk3/ActiveDirectory
+```
+
+---
+
+## 📋 ВСЕ НАХОДКИ (полный список)
+
+### AWS Ключи (3)
+1. AKIAW3MEFBJAGHDIJ4MJ - robert1948/django-on-ec2
+2. YCjzL-oorEeIpf2FoCoylDbUhjFbhiVJx9TotbzI - kitti789/MAXKII
+3. YC2c6lzWwiJZFsQIXIRzJcubcwqKRoMelkbmKHde - несколько репозиториев
+
+### Twilio Токены (4)
+1. AC5e9f2ace47781317385adb567d3de891:1ec64ba887cb520a074683c94076762e - Minhal128/Backend
+2. AC0d0e5ae71761143fc0aa43b060c2f8bf:8ebd27375b27a0bcab797c849d543a9b - Utkarsh3042/EchoMind
+3. ACba60831134cf224eef3954bdb6953fe7:31800f87de7bd7b336145c4d930da1d1 - umeshanandh/SMART-INDUSTRIAL-WORKWEAR
+4. AC00112233445566778899aabbccddeefe:12345678123456781234567812345678 - twilio/terraform-provider-twilio
+
+### Приватные ключи (7)
+1. RSA Private Key - dspereira/42Cursus-transcendence
+2. Private Key - wunderwuzzi23/scratch
+3. RSA Private Key - rembertdesigns/Programming-Language-Tutorials
+4. Private Key - insightglacier/Dictionary-Of-Pentesting
+5. PGP Private Key - provideplatform/nchain
+6. DSA Private Key - iamdk26/bugbounty
+7. EC Private Key - sudosuraj/JSHunter
+
+### Slack Токены (2)
+1. xoxp- - HacktivistRO/Bug-Bounty-Wordlists
+2. xoxb- - Poornima-keadata/new_superset
+
+### Basic Auth (29)
+1. //root:toor@ - lima-renan/solarie
+2. //booalikazmi442:notissueforme@ - Minhal128/Backend
+3. //user:password@ - несколько репозиториев
+4. //admin:admin@ - AMIT-KUMAR-NAYAK/Contact-Management-App
+5. //leadmate:password@ - Franklyn-SWE/LeadMate_AI
+... и другие
+
+### Простые пароли (105)
+[Список слишком большой, см. полный вывод выше]
+
+### PHP Пароли (72)
+[Список слишком большой, см. полный вывод выше]
+
+### Пользовательские имена (54)
+[Список слишком большой, см. полный вывод выше]
+
+---
+
+## ⚠️ ВАЖНОЕ ПРЕДУПРЕЖДЕНИЕ
+
+Этот отчет создан в **образовательных целях**. Использование найденной информации для:
+- ❌ Несанкционированного доступа
+- ❌ Атак на системы
+- ❌ Кражи данных
+
+является **НЕЗАКОННЫМ**.
+
+### ✅ Легитимное использование:
+- Bug Bounty программы (с разрешения)
+- Security аудит собственных систем
+- Исследования в области безопасности
+- Обучение и тестирование
+
+---
+
+## 📌 Рекомендации
+
+Если вы нашли свои секреты в этом списке:
+1. **НЕМЕДЛЕННО** скомпрометируйте ключи/пароли
+2. Создайте новые учетные данные
+3. Удалите секреты из репозитория
+4. Используйте GitHub Secret Scanning
+5. Настройте pre-commit хуки для проверки на секреты
+
+---
+
+**Сгенерировано:** gitGraber  
+**Дата сканирования:** 20 февраля 2026

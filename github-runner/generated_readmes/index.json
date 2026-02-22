@@ -1,0 +1,386 @@
+[
+  {
+    "id": "80c0f7ac-075e-4554-bed5-d8aa8e265733",
+    "name": "Sherlock - Поиск пользователей",
+    "category": "osint",
+    "file": "80c0f7ac-075e-4554-bed5-d8aa8e265733_Sherlock - Поиск пользователей.md"
+  },
+  {
+    "id": "133a8edb-d1d3-46ae-bb5c-04dd8333902e",
+    "name": "Aleph - Расследования",
+    "category": "osint",
+    "file": "133a8edb-d1d3-46ae-bb5c-04dd8333902e_Aleph - Расследования.md"
+  },
+  {
+    "id": "f3f62fed-9dae-4e5a-be63-f06b841d3f80",
+    "name": "OSINT Framework",
+    "category": "osint",
+    "file": "f3f62fed-9dae-4e5a-be63-f06b841d3f80_OSINT Framework.md"
+  },
+  {
+    "id": "a3bede01-81b4-4fa3-a103-2f9fb97ef0db",
+    "name": "OWASP ZAP - Сканер уязвимостей",
+    "category": "security",
+    "file": "a3bede01-81b4-4fa3-a103-2f9fb97ef0db_OWASP ZAP - Сканер уязвимостей.md"
+  },
+  {
+    "id": "53d78146-6b26-4144-8078-249db3778904",
+    "name": "DefectDojo - Управление уязвимостями",
+    "category": "security",
+    "file": "53d78146-6b26-4144-8078-249db3778904_DefectDojo - Управление уязвимостями.md"
+  },
+  {
+    "id": "24607afc-fd6b-475d-bae5-7e4a3ac67202",
+    "name": "Wazuh - SIEM/XDR",
+    "category": "security",
+    "file": "24607afc-fd6b-475d-bae5-7e4a3ac67202_Wazuh - SIEM/XDR.md"
+  },
+  {
+    "id": "dadb6878-54ae-452a-b1a6-a228e771b990",
+    "name": "Nmap - Сканер сети",
+    "category": "network",
+    "file": "dadb6878-54ae-452a-b1a6-a228e771b990_Nmap - Сканер сети.md"
+  },
+  {
+    "id": "a43e6207-2fb7-4956-9a29-5985a6f25cdd",
+    "name": "Wireshark - Анализ трафика",
+    "category": "network",
+    "file": "a43e6207-2fb7-4956-9a29-5985a6f25cdd_Wireshark - Анализ трафика.md"
+  },
+  {
+    "id": "fed95e4b-0136-480a-a5cc-5232b59bba86",
+    "name": "Netdata - Мониторинг сети",
+    "category": "network",
+    "file": "fed95e4b-0136-480a-a5cc-5232b59bba86_Netdata - Мониторинг сети.md"
+  },
+  {
+    "id": "f7181c2c-7283-428d-a55f-178b4e45a0c1",
+    "name": "jq - JSON процессор",
+    "category": "utils",
+    "file": "f7181c2c-7283-428d-a55f-178b4e45a0c1_jq - JSON процессор.md"
+  },
+  {
+    "id": "f2790b54-913c-419f-a903-cd78750db99a",
+    "name": "bat - улучшенный cat",
+    "category": "utils",
+    "file": "f2790b54-913c-419f-a903-cd78750db99a_bat - улучшенный cat.md"
+  },
+  {
+    "id": "6fe112fa-2426-4d8c-aaeb-e82fa9f6a1e4",
+    "name": "fzf - Поиск файлов",
+    "category": "utils",
+    "file": "6fe112fa-2426-4d8c-aaeb-e82fa9f6a1e4_fzf - Поиск файлов.md"
+  },
+  {
+    "id": "817b023e-8fb4-45e8-9e42-6ebf94a42749",
+    "name": "VS Code - Редактор кода",
+    "category": "dev",
+    "file": "817b023e-8fb4-45e8-9e42-6ebf94a42749_VS Code - Редактор кода.md"
+  },
+  {
+    "id": "6d162bb7-7073-43b2-abf1-a796089c5e9c",
+    "name": "Git - Контроль версий",
+    "category": "dev",
+    "file": "6d162bb7-7073-43b2-abf1-a796089c5e9c_Git - Контроль версий.md"
+  },
+  {
+    "id": "d013cb76-7cf1-41e8-b2dc-8777c7fe963f",
+    "name": "Docker Compose",
+    "category": "dev",
+    "file": "d013cb76-7cf1-41e8-b2dc-8777c7fe963f_Docker Compose.md"
+  },
+  {
+    "id": "bff5dd99-1908-4477-a59c-d1c798e8f3df",
+    "name": "sherlock",
+    "category": "osint",
+    "file": "bff5dd99-1908-4477-a59c-d1c798e8f3df_sherlock.md"
+  },
+  {
+    "id": "4df128dd-04e1-4547-b479-227dda7b1b4a",
+    "name": "nmap",
+    "category": "network",
+    "file": "4df128dd-04e1-4547-b479-227dda7b1b4a_nmap.md"
+  },
+  {
+    "id": "3968ec26-36c8-4d1e-ba94-65645ab48f4f",
+    "name": "jq",
+    "category": "utils",
+    "file": "3968ec26-36c8-4d1e-ba94-65645ab48f4f_jq.md"
+  },
+  {
+    "id": "c28f462a-6978-4538-af4f-80e6f78e8174",
+    "name": "Photon",
+    "category": "osint",
+    "file": "c28f462a-6978-4538-af4f-80e6f78e8174_Photon.md"
+  },
+  {
+    "id": "01ce0b11-cb4a-4d52-8d49-761628a9a4e5",
+    "name": "theHarvester",
+    "category": "osint",
+    "file": "01ce0b11-cb4a-4d52-8d49-761628a9a4e5_theHarvester.md"
+  },
+  {
+    "id": "32421693-e370-48b7-9bda-517869965caa",
+    "name": "Responder",
+    "category": "osint",
+    "file": "32421693-e370-48b7-9bda-517869965caa_Responder.md"
+  },
+  {
+    "id": "7c4c49be-2b30-4a47-a8d0-96f94eb924d2",
+    "name": "Sublist3r",
+    "category": "osint",
+    "file": "7c4c49be-2b30-4a47-a8d0-96f94eb924d2_Sublist3r.md"
+  },
+  {
+    "id": "56e7fc3c-94d5-4716-85ce-5b316c080d6d",
+    "name": "osmedeus",
+    "category": "osint",
+    "file": "56e7fc3c-94d5-4716-85ce-5b316c080d6d_osmedeus.md"
+  },
+  {
+    "id": "d8ca9df0-b471-4178-9ab2-8829c9d7704a",
+    "name": "Metasploit Framework",
+    "category": "security",
+    "file": "d8ca9df0-b471-4178-9ab2-8829c9d7704a_Metasploit Framework.md"
+  },
+  {
+    "id": "fbae4ec3-a666-4159-822b-90ceaf715254",
+    "name": "ctf-katana",
+    "category": "security",
+    "file": "fbae4ec3-a666-4159-822b-90ceaf715254_ctf-katana.md"
+  },
+  {
+    "id": "19ad6035-99a9-45a9-91cc-7983dfde6ec5",
+    "name": "sqlmap",
+    "category": "security",
+    "file": "19ad6035-99a9-45a9-91cc-7983dfde6ec5_sqlmap.md"
+  },
+  {
+    "id": "a3bcd898-d063-4dde-bbfd-8f0353c7eafb",
+    "name": "wifiphisher",
+    "category": "security",
+    "file": "a3bcd898-d063-4dde-bbfd-8f0353c7eafb_wifiphisher.md"
+  },
+  {
+    "id": "5b05ab19-1a3b-42ca-9a14-07251ba9d6be",
+    "name": "LaZagne",
+    "category": "security",
+    "file": "5b05ab19-1a3b-42ca-9a14-07251ba9d6be_LaZagne.md"
+  },
+  {
+    "id": "a44904aa-eaa4-47b0-b77a-14dc1eaeb80f",
+    "name": "masscan",
+    "category": "security",
+    "file": "a44904aa-eaa4-47b0-b77a-14dc1eaeb80f_masscan.md"
+  },
+  {
+    "id": "c074ff70-35f0-428f-a937-ed870a55ec64",
+    "name": "aircrack-ng",
+    "category": "network",
+    "file": "c074ff70-35f0-428f-a937-ed870a55ec64_aircrack-ng.md"
+  },
+  {
+    "id": "74032502-faa8-4006-ae19-194336a831d4",
+    "name": "hashcat",
+    "category": "network",
+    "file": "74032502-faa8-4006-ae19-194336a831d4_hashcat.md"
+  },
+  {
+    "id": "e29d9d63-653c-4f57-a474-c013a0c17e79",
+    "name": "rspamd",
+    "category": "network",
+    "file": "e29d9d63-653c-4f57-a474-c013a0c17e79_rspamd.md"
+  },
+  {
+    "id": "f554644d-0671-40b9-8933-22f9a1263bb5",
+    "name": "nDPI",
+    "category": "network",
+    "file": "f554644d-0671-40b9-8933-22f9a1263bb5_nDPI.md"
+  },
+  {
+    "id": "c06c1263-065c-4e32-a929-5878d3af6ce7",
+    "name": "cli",
+    "category": "utils",
+    "file": "c06c1263-065c-4e32-a929-5878d3af6ce7_cli.md"
+  },
+  {
+    "id": "8eebc6f4-e398-43d0-8fcb-686b3dfb25cc",
+    "name": "fd",
+    "category": "utils",
+    "file": "8eebc6f4-e398-43d0-8fcb-686b3dfb25cc_fd.md"
+  },
+  {
+    "id": "3ae95d6c-324f-4617-8661-93ff325072ad",
+    "name": "ripgrep",
+    "category": "utils",
+    "file": "3ae95d6c-324f-4617-8661-93ff325072ad_ripgrep.md"
+  },
+  {
+    "id": "52c7fb58-c394-4d2f-b7b2-ea9b294cc614",
+    "name": "fzf",
+    "category": "utils",
+    "file": "52c7fb58-c394-4d2f-b7b2-ea9b294cc614_fzf.md"
+  },
+  {
+    "id": "f8ff07cf-6901-4cce-8d9a-d81f4c57ff0f",
+    "name": "lsd",
+    "category": "utils",
+    "file": "f8ff07cf-6901-4cce-8d9a-d81f4c57ff0f_lsd.md"
+  },
+  {
+    "id": "97ec9c8c-d10b-4140-8e2e-e65c3c34d4e6",
+    "name": "neovim",
+    "category": "dev",
+    "file": "97ec9c8c-d10b-4140-8e2e-e65c3c34d4e6_neovim.md"
+  },
+  {
+    "id": "c089a947-1c75-41c4-ab16-a4b70404aaf4",
+    "name": "tmux",
+    "category": "dev",
+    "file": "c089a947-1c75-41c4-ab16-a4b70404aaf4_tmux.md"
+  },
+  {
+    "id": "82defd2b-401f-453d-bd24-87ec27a44ea9",
+    "name": "ohmyzsh",
+    "category": "dev",
+    "file": "82defd2b-401f-453d-bd24-87ec27a44ea9_ohmyzsh.md"
+  },
+  {
+    "id": "21f92682-f858-488b-9032-e0163c6e11e3",
+    "name": "starship",
+    "category": "dev",
+    "file": "21f92682-f858-488b-9032-e0163c6e11e3_starship.md"
+  },
+  {
+    "id": "f052b46a-6c4f-48dd-9f2a-3e940cc77088",
+    "name": "CodeQL",
+    "category": "security",
+    "file": "f052b46a-6c4f-48dd-9f2a-3e940cc77088_CodeQL.md"
+  },
+  {
+    "id": "282bc38f-3a76-4c3a-b271-b87f76da4678",
+    "name": "OpenSSF Scorecards",
+    "category": "security",
+    "file": "282bc38f-3a76-4c3a-b271-b87f76da4678_OpenSSF Scorecards.md"
+  },
+  {
+    "id": "2268db3b-5463-43a0-9e2a-0e6100f25c67",
+    "name": "Keycloak",
+    "category": "security",
+    "file": "2268db3b-5463-43a0-9e2a-0e6100f25c67_Keycloak.md"
+  },
+  {
+    "id": "c5ce73b1-7489-4c8a-85af-4b63f7d622ba",
+    "name": "Telethon",
+    "category": "osint",
+    "file": "c5ce73b1-7489-4c8a-85af-4b63f7d622ba_Telethon.md"
+  },
+  {
+    "id": "8e42d7dc-a322-4843-a676-56182a65c56e",
+    "name": "PVS-Studio",
+    "category": "security",
+    "file": "8e42d7dc-a322-4843-a676-56182a65c56e_PVS-Studio.md"
+  },
+  {
+    "id": "c22f8569-b7f1-4307-bc10-5e457b6789d4",
+    "name": "PayloadsAllTheThings",
+    "category": "security",
+    "file": "c22f8569-b7f1-4307-bc10-5e457b6789d4_PayloadsAllTheThings.md"
+  },
+  {
+    "id": "27cf6c77-011d-4305-91a8-b08998d3012f",
+    "name": "h4cker",
+    "category": "security",
+    "file": "27cf6c77-011d-4305-91a8-b08998d3012f_h4cker.md"
+  },
+  {
+    "id": "3acffb22-5261-4faa-b6e4-631a55fe087b",
+    "name": "dirsearch",
+    "category": "security",
+    "file": "3acffb22-5261-4faa-b6e4-631a55fe087b_dirsearch.md"
+  },
+  {
+    "id": "0a7bb546-b878-4333-b4ab-6de1cb563e59",
+    "name": "THC-Hydra",
+    "category": "security",
+    "file": "0a7bb546-b878-4333-b4ab-6de1cb563e59_THC-Hydra.md"
+  },
+  {
+    "id": "d0e6e3ba-53c2-4649-a663-1ed400d47ccf",
+    "name": "Sn1per",
+    "category": "security",
+    "file": "d0e6e3ba-53c2-4649-a663-1ed400d47ccf_Sn1per.md"
+  },
+  {
+    "id": "ff897488-29af-4895-bd3c-4fd774afb4be",
+    "name": "Commando VM",
+    "category": "security",
+    "file": "ff897488-29af-4895-bd3c-4fd774afb4be_Commando VM.md"
+  },
+  {
+    "id": "7d5fefd3-bcb7-45e2-ae95-e597094d8dd3",
+    "name": "OWASP WSTG",
+    "category": "security",
+    "file": "7d5fefd3-bcb7-45e2-ae95-e597094d8dd3_OWASP WSTG.md"
+  },
+  {
+    "id": "41483cd3-a19d-43e5-bddd-3fd4cbde7f49",
+    "name": "Web-Check",
+    "category": "osint",
+    "file": "41483cd3-a19d-43e5-bddd-3fd4cbde7f49_Web-Check.md"
+  },
+  {
+    "id": "10d46cfa-855c-42a9-ba42-84406848f03d",
+    "name": "Awesome-OSINT",
+    "category": "osint",
+    "file": "10d46cfa-855c-42a9-ba42-84406848f03d_Awesome-OSINT.md"
+  },
+  {
+    "id": "3195429e-236b-4d7b-bb01-72aabcccfb07",
+    "name": "Social-Analyzer",
+    "category": "osint",
+    "file": "3195429e-236b-4d7b-bb01-72aabcccfb07_Social-Analyzer.md"
+  },
+  {
+    "id": "3a4ee7f1-3d11-4d20-80a6-09c0969f7a12",
+    "name": "Maigret",
+    "category": "osint",
+    "file": "3a4ee7f1-3d11-4d20-80a6-09c0969f7a12_Maigret.md"
+  },
+  {
+    "id": "027276c7-f1e7-4cf5-a783-aa3dbf887e48",
+    "name": "GHunt",
+    "category": "osint",
+    "file": "027276c7-f1e7-4cf5-a783-aa3dbf887e48_GHunt.md"
+  },
+  {
+    "id": "5b344f81-a8f9-4f44-aa35-c8bfbb065062",
+    "name": "SpiderFoot",
+    "category": "osint",
+    "file": "5b344f81-a8f9-4f44-aa35-c8bfbb065062_SpiderFoot.md"
+  },
+  {
+    "id": "563263c4-b12b-42a2-871a-e5c358d895db",
+    "name": "PhoneInfoga",
+    "category": "osint",
+    "file": "563263c4-b12b-42a2-871a-e5c358d895db_PhoneInfoga.md"
+  },
+  {
+    "id": "6215bcda-9535-4993-9a79-72e25896b033",
+    "name": "Amass",
+    "category": "osint",
+    "file": "6215bcda-9535-4993-9a79-72e25896b033_Amass.md"
+  },
+  {
+    "id": "ce2ef05e-f2c3-4878-8bae-9f83d561bdf1",
+    "name": "Subfinder",
+    "category": "osint",
+    "file": "ce2ef05e-f2c3-4878-8bae-9f83d561bdf1_Subfinder.md"
+  },
+  {
+    "id": "bed82634-07b8-4e52-a74d-badaf46b4485",
+    "name": "holehe",
+    "category": "osint",
+    "file": "bed82634-07b8-4e52-a74d-badaf46b4485_holehe.md"
+  }
+]
